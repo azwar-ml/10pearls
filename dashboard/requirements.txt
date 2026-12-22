@@ -1,0 +1,2 @@
+# Streamlit Community Cloud, Python 3.11, Linux x86-64.
+-r ../requirements-cloud.lock

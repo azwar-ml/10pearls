@@ -1,0 +1,25 @@
+name: Training pipeline template
+
+# Add a daily UTC schedule and a trusted drift dispatch after ledger deduplication.
+# Future entry point: agentweather.pipelines.training_pipeline
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Training request type
+        type: choice
+        options: [daily, drift]
+        default: daily
+      retraining_request_id:
+        description: Durable ledger request ID for drift mode
+        type: string
+        required: false
+
+permissions: {}
+
+jobs:
+  phase-status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo 'Phase 00 template. No pipeline is executed.'

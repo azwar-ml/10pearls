@@ -1,0 +1,7 @@
+schema_version: 1
+seed: 42
+validation_fraction: 0.15
+test_fraction: 0.15
+walk_forward_folds: 3
+candidates: [seasonal_naive, sarimax, random_forest, lstm]
+promotion_min_relative_improvement: 0.01

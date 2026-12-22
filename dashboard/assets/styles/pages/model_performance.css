@@ -1,0 +1,11 @@
+.aw-mp-lead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 2px 0 6px; color: var(--aw-text-muted); font-size: .85rem; }
+.aw-mp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.aw-mp-verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 4px 0 2px; font-size: .88rem; color: var(--aw-text); }
+.aw-mp-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 6px; }
+.aw-mp-key { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; color: var(--aw-text-muted); }
+.aw-mp-key .aw-icon { color: var(--aw-tone); }
+div[data-testid="stMarkdownContainer"] p.aw-mp-takeaway, .aw-mp-takeaway { margin: 4px 0 10px; font-size: .8rem !important; color: var(--aw-text-muted) !important; line-height: 1.5; margin: 0 0 12px !important; }
+.aw-mp-source { margin-left: 4px; padding: 1px 7px; border: 1px solid var(--aw-border); border-radius: 999px; font-size: .68rem; color: var(--aw-text-subtle); white-space: nowrap; }
+.aw-mp-sub { font-size: .7rem; font-weight: 500; color: var(--aw-text-subtle); margin-top: 2px; }
+.aw-mp-lims { list-style: none; margin: 4px 0 12px; padding: 0; display: grid; gap: 6px; }
+div[data-testid="stMarkdownContainer"] li.aw-mp-lim, .aw-mp-lim { padding: 8px 12px; border: 1px solid var(--aw-border); border-left: 3px solid var(--aw-tone, var(--aw-border-strong)); border-radius: var(--aw-radius-md, 8px); background: var(--aw-surface); font-size: .84rem; color: var(--aw-text); margin: 0 !important; list-style: none !important; }

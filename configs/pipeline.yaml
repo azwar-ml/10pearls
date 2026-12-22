@@ -1,0 +1,25 @@
+schema_version: 1
+# Set a provider's approval reference only after retaining documented usage permission.
+retention: {}
+priority: [openweather, open_meteo, aqicn]
+max_age_hours: {openweather: 3, aqicn: 6, open_meteo: 48}
+max_forward_fill_hours: 2
+source_degradation_fraction: 0.5
+recovery_hours: 24
+label_delay_hours: 2
+physical_ranges:
+  temperature_c: [-100, 70]
+  humidity_pct: [0, 100]
+  pressure_hpa: [300, 1150]
+  wind_speed_kmh: [0, 450]
+  precipitation_mm: [0, 500]
+  uv_index: [0, 30]
+label_references:
+  temperature_c: [openweather, model_estimate]
+  humidity_pct: [openweather, model_estimate]
+  wind_speed_kmh: [openweather, model_estimate]
+  wind_direction_deg: [openweather, model_estimate]
+  precipitation_mm: [openweather, station_measurement]
+  rain_probability_pct: [openweather, station_measurement]
+  aqi: [aqicn, station_measurement]
+  uv_index: [openweather, station_measurement]

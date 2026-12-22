@@ -1,0 +1,61 @@
+/* Drift Monitoring page (prefix aw-dr-). Colours come from --aw-* variables only. */
+.aw-dr-take {
+  display: flex; gap: 8px; align-items: flex-start; margin: 4px 0 10px; padding: 8px 12px;
+  border-left: 2px solid var(--aw-accent); background: var(--aw-accent-soft);
+  border-radius: 0 var(--aw-radius-sm) var(--aw-radius-sm) 0;
+  font-size: .8rem; line-height: 1.5; color: var(--aw-text);
+}
+.aw-dr-take .aw-icon { color: var(--aw-accent); margin-top: 1px; flex: none; }
+
+.aw-dr-verdict {
+  display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; margin-bottom: 10px;
+  border: 1px solid var(--aw-border); border-left: 3px solid var(--aw-tone);
+  border-radius: var(--aw-radius-md); background: var(--aw-surface); box-shadow: var(--aw-shadow);
+}
+.aw-dr-verdict .aw-icon { color: var(--aw-tone); margin-top: 1px; }
+.aw-dr-verdict-title { font-size: 1rem; font-weight: 650; color: var(--aw-text); }
+.aw-dr-verdict-rule { font-size: .72rem; color: var(--aw-text-subtle); margin-top: 3px; }
+.aw-dr-verdict p { margin: 4px 0 0; font-size: .82rem; color: var(--aw-text-muted); line-height: 1.5; }
+
+.aw-dr-policy { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin-top: 8px; }
+.aw-dr-policy section {
+  border: 1px solid var(--aw-border); border-radius: var(--aw-radius-sm); padding: 10px 12px;
+  background: var(--aw-surface);
+}
+.aw-dr-policy h3 {
+  margin: 0 0 4px; font-size: .72rem; font-weight: 700; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--aw-text-subtle);
+}
+.aw-dr-policy ul { margin: 0; padding-left: 16px; font-size: .78rem; color: var(--aw-text); line-height: 1.55; }
+
+/* Retraining lifecycle: one row per request, steps as an ordered list. */
+.aw-dr-lifecycle { display: grid; gap: 8px; }
+.aw-dr-req {
+  border: 1px solid var(--aw-border); border-radius: var(--aw-radius-md); padding: 12px 14px;
+  background: var(--aw-surface); box-shadow: var(--aw-shadow);
+}
+.aw-dr-req-head { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; align-items: baseline; }
+.aw-dr-req-title { font-weight: 650; font-size: .88rem; color: var(--aw-text); }
+.aw-dr-req-meta { font-size: .72rem; color: var(--aw-text-muted); font-variant-numeric: tabular-nums; }
+.aw-dr-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 6px; padding: 0; }
+[data-testid="stMarkdownContainer"] li.aw-dr-step { margin: 0; padding: 3px 10px; font-size: .74rem; line-height: 1.5; }
+.aw-dr-step {
+  display: inline-flex; gap: 5px; align-items: center; padding: 3px 10px; border-radius: 999px;
+  font-size: .74rem; font-weight: 600; border: 1px solid var(--aw-border); color: var(--aw-text-muted);
+}
+.aw-dr-step[data-state="done"] { color: var(--aw-text); border-color: color-mix(in srgb, var(--aw-success) 45%, var(--aw-border)); }
+.aw-dr-step[data-state="done"] .aw-icon { color: var(--aw-success); }
+.aw-dr-step[data-state="current"] { color: var(--aw-text); border-color: var(--aw-accent); background: var(--aw-accent-soft); }
+.aw-dr-step[data-state="current"] .aw-icon { color: var(--aw-accent); }
+.aw-dr-step[data-state="stop"] { color: var(--aw-text); border-color: color-mix(in srgb, var(--aw-tone) 55%, var(--aw-border)); background: color-mix(in srgb, var(--aw-tone) 9%, transparent); }
+.aw-dr-step[data-state="stop"] .aw-icon { color: var(--aw-tone); }
+.aw-dr-step[data-state="pending"] { opacity: .75; border-style: dashed; }
+.aw-dr-step + .aw-dr-step::before { content: none; }
+.aw-dr-req-detail { font-size: .78rem; color: var(--aw-text-muted); line-height: 1.5; }
+.aw-dr-req-detail code { font-size: .74rem; }
+
+@media (max-width: 640px) {
+  [data-testid="stMarkdownContainer"] li.aw-dr-step { font-size: .72rem; padding: 3px 8px; }
+}
+
+.aw-dr-meta { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:6px 0 2px; font-size:.75rem; color:var(--aw-text-muted); }

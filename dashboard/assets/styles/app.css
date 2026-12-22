@@ -1,0 +1,394 @@
+/* AgentWeather design system v2.
+   Colours come from CSS variables injected at runtime from dashboard/theme/tokens.py
+   (components/layout.py::inject_styles). Page-specific rules live in styles/pages/PAGE.css.
+   Principles: quiet surfaces, one accent, data in tabular numerals, status by tone + icon +
+   text (never colour alone), motion only where it reflects state, and none when reduced. */
+
+:root { --aw-radius-sm: 6px; --aw-radius-md: 10px; --aw-radius-lg: 14px;
+  --aw-shadow: 0 1px 0 color-mix(in srgb, var(--aw-text) 4%, transparent) inset,
+               0 1px 2px color-mix(in srgb, #000 10%, transparent);
+  --aw-ease: cubic-bezier(.2,.7,.2,1); }
+
+/* ====================================================================== Streamlit chrome */
+.block-container { padding-top: 1rem !important; padding-bottom: 4rem !important; max-width: 1520px; }
+header[data-testid="stHeader"] { background: transparent; height: 2.5rem; }
+[data-testid="stMain"] { -webkit-font-smoothing: antialiased; }
+[data-testid="stMainBlockContainer"] > div { animation: aw-enter .22s var(--aw-ease) both; }
+@keyframes aw-enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+h1, h2, h3, h4 { letter-spacing: -0.015em; }
+[data-testid="stMarkdownContainer"] p { line-height: 1.55; }
+/* Streamlit fades captions to 60%, which drops the muted colour below AA. */
+[data-testid="stCaptionContainer"] { color: var(--aw-text-muted) !important; opacity: 1 !important; }
+[data-testid="stCaptionContainer"] p { font-size: .78rem; }
+/* Streamlit pulls the next element up 15px after markdown. That suits paragraphs and section
+   headings, but it makes our bordered HTML blocks touch, so blocks opt out. */
+[data-testid="stMarkdownContainer"]:has(> [class^="aw-"]):not(:has(> .aw-section)) { margin-bottom: 0 !important; }
+[data-testid="stMarkdownContainer"] > .aw-footnote:first-child { margin-top: -8px; }
+[data-testid="stMetricValue"], [data-testid="stDataFrame"], [data-testid="stTable"] {
+  font-variant-numeric: tabular-nums; }
+code, pre, .aw-mono { font-family: var(--aw-font-mono) !important; }
+div[data-testid="stPopover"] button { white-space: nowrap; }
+[data-testid="stVerticalBlockBorderWrapper"] { border-radius: var(--aw-radius-md); }
+
+/* ---------- Sidebar ---------- */
+[data-testid="stSidebar"] { border-right: 1px solid var(--aw-border); }
+[data-testid="stSidebarHeader"] { padding-bottom: .25rem; }
+[data-testid="stSidebarNav"] [data-testid="stNavSectionHeader"] { margin-top: .9rem; padding-left: .5rem; }
+[data-testid="stSidebarNav"] [data-testid="stNavSectionHeader"] p {
+  font-size: .65rem !important; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--aw-text-subtle) !important; font-weight: 650; }
+[data-testid="stSidebarNavLink"] { position: relative; border-radius: 8px; margin: 1px 0;
+  transition: background-color .15s var(--aw-ease); min-height: 2rem; }
+[data-testid="stSidebarNavLink"] p { font-size: .84rem !important; }
+[data-testid="stSidebarNavLink"]:hover { background: color-mix(in srgb, var(--aw-text) 5%, transparent); }
+[data-testid="stSidebarNavLink"][aria-current="page"] { background: var(--aw-accent-soft) !important; }
+[data-testid="stSidebarNavLink"][aria-current="page"] p { color: var(--aw-text) !important; font-weight: 600; }
+[data-testid="stSidebarNavLink"][aria-current="page"]::before { content: ""; position: absolute; left: -10px;
+  top: 6px; bottom: 6px; width: 3px; border-radius: 3px; background: var(--aw-accent); }
+[data-testid="stSidebarNavLink"][aria-current="page"] [data-testid="stIconMaterial"] { color: var(--aw-accent) !important; }
+[data-testid="stSidebarNavSeparator"] { display: none; }
+
+/* ---------- Widgets ---------- */
+/* Tabs: quiet underline style. */
+[data-testid="stTabs"] [role="tablist"] { gap: 4px; overflow-x: auto; scrollbar-width: thin; border-bottom: 1px solid var(--aw-border); }
+[data-testid="stTabs"] [role="tab"] { padding: 6px 12px; border-radius: 6px 6px 0 0; flex: none; white-space: nowrap; }
+[data-testid="stTabs"] [role="tab"] p { font-size: .8125rem; font-weight: 550; }
+[data-testid="stTabs"] [role="tab"][aria-selected="false"] p { color: var(--aw-text-muted); }
+/* Expanders: used for progressive disclosure of technical detail. */
+[data-testid="stExpander"] details { border-radius: var(--aw-radius-md) !important;
+  border-color: var(--aw-border) !important; background: var(--aw-surface); }
+[data-testid="stExpander"] summary p { font-size: .8125rem; font-weight: 600; }
+[data-testid="stExpander"] summary:hover p { color: var(--aw-accent); }
+/* Multiselect tags: neutral, compact (bright filled chips read as alerts). */
+[data-baseweb="tag"] { background: var(--aw-accent-soft) !important; border: 1px solid
+  color-mix(in srgb, var(--aw-accent) 30%, transparent) !important; height: 22px !important; }
+[data-baseweb="tag"] span { color: var(--aw-text) !important; font-size: .75rem !important; }
+[data-baseweb="tag"] svg { fill: var(--aw-text-muted) !important; }
+/* Widget labels. */
+[data-testid="stWidgetLabel"] p { font-size: .75rem !important; font-weight: 600; color: var(--aw-text-muted); letter-spacing: .01em; }
+/* Segmented controls / pills. */
+[data-testid="stButtonGroup"] button { min-height: 2rem; }
+[data-testid="stButtonGroup"] button p { font-size: .8rem; }
+.stButton button p { white-space: nowrap; }
+@media (min-width: 641px) and (max-width: 1200px) {
+  .stButton button, [data-testid="stPopover"] button { padding-left: 8px; padding-right: 8px; }
+}
+/* Secondary buttons: quieter. */
+.stButton button[kind="secondary"], [data-testid="stPopover"] button { border-color: var(--aw-border-strong); }
+.stButton button[kind="secondary"]:hover { border-color: var(--aw-accent); color: var(--aw-accent); }
+/* Dataframes and charts sit on a surface. */
+[data-testid="stDataFrame"] { border: 1px solid var(--aw-border); border-radius: var(--aw-radius-md); overflow: hidden; }
+.stPlotlyChart { border-radius: var(--aw-radius-md); }
+[data-testid="stAlert"] { border-radius: var(--aw-radius-md); }
+
+/* ====================================================================== Page header */
+.aw-pagehead { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+  flex-wrap: wrap; margin: 0; }
+.aw-eyebrow { font-size: .6875rem; font-weight: 650; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--aw-text-subtle); margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+.aw-eyebrow .aw-crumb-sep { opacity: .5; }
+.aw-eyebrow .aw-crumb-group { color: var(--aw-accent); }
+.aw-pagehead h1.aw-title { font-size: 1.375rem !important; font-weight: 680 !important; letter-spacing: -0.02em;
+  color: var(--aw-text); margin: 0 !important; padding: 0 !important; line-height: 1.2 !important; }
+.aw-subtitle { font-size: .8125rem; color: var(--aw-text-muted); margin-top: 4px; max-width: 72ch; }
+
+/* ---------- Context strip (city / time / freshness / source) ---------- */
+.aw-context { display: flex; flex-wrap: wrap; gap: 6px 0; overflow: hidden; align-items: center;
+  padding: 8px 0; border: 1px solid var(--aw-border); border-radius: var(--aw-radius-md);
+  background: var(--aw-surface); font-size: .8rem; color: var(--aw-text-muted); box-shadow: var(--aw-shadow); }
+.aw-context b { color: var(--aw-text); font-weight: 600; }
+.aw-context .aw-ctx-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  padding: 0 12px; margin-left: -1px; border-left: 1px solid var(--aw-border); }
+.aw-context .aw-city { font-size: .9rem; }
+.aw-context .aw-ctx-end { margin-left: auto; }
+
+/* ---------- Demo / live banner ---------- */
+.aw-demo { display: flex; align-items: center; gap: 10px; padding: 6px 12px; margin-bottom: 14px;
+  border-radius: var(--aw-radius-sm); border: 1px solid color-mix(in srgb, var(--aw-accent-2) 35%, transparent);
+  background: color-mix(in srgb, var(--aw-accent-2) 8%, transparent); color: var(--aw-text-muted);
+  font-size: .78rem; flex-wrap: wrap; }
+.aw-demo strong { color: var(--aw-accent-2); letter-spacing: .08em; font-size: .66rem; font-weight: 700; }
+.aw-demo .aw-icon { color: var(--aw-accent-2); }
+.aw-live-off { border-color: color-mix(in srgb, var(--aw-warning) 40%, transparent);
+  background: color-mix(in srgb, var(--aw-warning) 8%, transparent); }
+.aw-live-off strong, .aw-live-off .aw-icon { color: var(--aw-warning); }
+
+/* ====================================================================== Primitives */
+.aw-icon { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal;
+  font-size: 18px; line-height: 1; display: inline-block; vertical-align: middle;
+  -webkit-font-feature-settings: 'liga'; font-feature-settings: 'liga'; user-select: none; }
+.aw-muted { color: var(--aw-text-muted); }
+.aw-num { font-variant-numeric: tabular-nums; }
+
+/* Badges: filled pill for status. Chips: outlined, quieter, for provenance and basis. */
+.aw-badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px;
+  font-size: .6875rem; font-weight: 600; letter-spacing: .01em; white-space: nowrap; line-height: 1.5;
+  border: 1px solid color-mix(in srgb, var(--aw-tone) 35%, transparent);
+  /* Text is nudged towards the body colour so it stays above 4.5:1 on its own tint. */
+  background: color-mix(in srgb, var(--aw-tone) 11%, transparent); color: color-mix(in srgb, var(--aw-tone) 84%, var(--aw-text)); }
+.aw-badge .aw-icon { font-size: 14px; }
+.aw-chip { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 6px;
+  font-size: .6875rem; font-weight: 550; white-space: nowrap; line-height: 1.6;
+  border: 1px solid color-mix(in srgb, var(--aw-tone) 30%, var(--aw-border)); color: var(--aw-tone); }
+.aw-chip .aw-icon { font-size: 13px; flex: none; }
+.aw-ag-evidence .aw-chip { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.aw-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--aw-tone); display: inline-block;
+  flex: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--aw-tone) 18%, transparent); }
+
+/* ---------- Cards ---------- */
+.aw-card { background: var(--aw-surface); border: 1px solid var(--aw-border); border-radius: var(--aw-radius-md);
+  padding: 14px 16px; height: 100%; box-sizing: border-box; box-shadow: var(--aw-shadow);
+  transition: border-color .15s var(--aw-ease); }
+.aw-card:hover { border-color: var(--aw-border-strong); }
+.aw-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  color: var(--aw-text-muted); font-size: .75rem; font-weight: 600; letter-spacing: .01em; }
+.aw-card-head .aw-label { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.aw-card-value { font-size: 1.625rem; font-weight: 650; color: var(--aw-text); margin-top: 8px;
+  font-variant-numeric: tabular-nums; line-height: 1.1; letter-spacing: -0.02em; }
+.aw-card-value .aw-unit { font-size: .8125rem; font-weight: 500; color: var(--aw-text-muted); margin-left: 3px; letter-spacing: 0; }
+.aw-card-sub { font-size: .75rem; color: var(--aw-text-muted); margin-top: 6px; display: flex; gap: 4px 10px;
+  flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.aw-card-sub b { color: var(--aw-text); font-weight: 600; }
+.aw-spark { display: block; width: 100%; height: 36px; margin-top: 8px; }
+.aw-card.aw-muted .aw-card-value { color: var(--aw-text-subtle); }
+
+/* ---------- Panel: generic bordered surface for custom HTML blocks ---------- */
+.aw-panel { background: var(--aw-surface); border: 1px solid var(--aw-border); border-radius: var(--aw-radius-md);
+  padding: 14px 16px; box-shadow: var(--aw-shadow); }
+.aw-panel-title { font-size: .75rem; font-weight: 650; color: var(--aw-text-muted); letter-spacing: .02em;
+  display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+
+/* ---------- Hero ---------- */
+.aw-hero { position: relative; overflow: hidden; border-radius: var(--aw-radius-lg);
+  border: 1px solid var(--aw-border); padding: 22px 24px; min-height: 180px; box-sizing: border-box;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--aw-accent) 9%, var(--aw-surface)) 0%,
+    var(--aw-surface) 55%); box-shadow: var(--aw-shadow); }
+/* Isobar motif: faint pressure contours, the AgentWeather signature. Decorative only. */
+.aw-hero::after { content: ""; position: absolute; right: -60px; top: -80px; width: 520px; height: 420px;
+  pointer-events: none; opacity: .32;
+  background: radial-gradient(closest-side, transparent 0 38%, color-mix(in srgb, var(--aw-accent) 22%, transparent) 38.4% 38.9%, transparent 39.3% 52%,
+    color-mix(in srgb, var(--aw-accent) 16%, transparent) 52.4% 52.9%, transparent 53.3% 66%,
+    color-mix(in srgb, var(--aw-accent) 11%, transparent) 66.4% 66.9%, transparent 67.3% 80%,
+    color-mix(in srgb, var(--aw-accent) 7%, transparent) 80.4% 80.9%, transparent 81.3%); }
+.aw-hero > * { position: relative; z-index: 1; }
+.aw-hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; }
+.aw-hero-city { font-size: .8125rem; color: var(--aw-text-muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.aw-hero-temp { font-size: 3.25rem; font-weight: 600; color: var(--aw-text); line-height: 1; margin-top: 12px;
+  font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 14px; letter-spacing: -0.04em; }
+.aw-hero-temp .aw-icon { font-size: 52px; color: var(--aw-accent); }
+.aw-hero-cond { font-size: 1rem; color: var(--aw-text); margin-top: 10px; font-weight: 550; }
+.aw-hero-meta { font-size: .8125rem; color: var(--aw-text-muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.aw-hero-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; align-content: center; }
+.aw-fact { border-left: 2px solid var(--aw-border-strong); padding-left: 10px; }
+.aw-fact .k { font-size: .66rem; text-transform: uppercase; letter-spacing: .08em; color: var(--aw-text-subtle); font-weight: 600; }
+.aw-fact .v { font-size: .9375rem; color: var(--aw-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---------- Section headings ---------- */
+.aw-section { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px;
+  margin: 26px 0 10px 0; flex-wrap: wrap; }
+.aw-section h2, .aw-section h3 { font-size: 1rem !important; font-weight: 650 !important; margin: 0 !important;
+  padding: 0 !important; color: var(--aw-text); letter-spacing: -0.01em; }
+.aw-section .aw-cap { font-size: .75rem; color: var(--aw-text-muted); }
+
+/* ---------- Empty / unavailable states ---------- */
+.aw-empty { border: 1px dashed var(--aw-border-strong); border-radius: var(--aw-radius-md); padding: 20px 22px;
+  display: flex; gap: 14px; align-items: flex-start; background: color-mix(in srgb, var(--aw-surface) 60%, transparent); }
+.aw-empty .aw-icon { font-size: 26px; color: var(--aw-tone); }
+.aw-empty h2, .aw-empty h3 { margin: 0 0 4px 0 !important; padding: 0 !important; font-size: .9375rem !important;
+  color: var(--aw-text); font-weight: 600 !important; }
+.aw-empty p { margin: 0; font-size: .8125rem; color: var(--aw-text-muted); max-width: 80ch; }
+
+/* ---------- Alerts ---------- */
+.aw-alert { border: 1px solid var(--aw-border); border-left: 3px solid var(--aw-tone); border-radius: var(--aw-radius-sm);
+  padding: 10px 12px; background: var(--aw-surface); margin-bottom: 8px; }
+.aw-alert-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
+.aw-alert-title { font-weight: 600; color: var(--aw-text); font-size: .875rem; display: flex; gap: 6px; align-items: center; }
+.aw-alert-msg { font-size: .8125rem; color: var(--aw-text-muted); margin-top: 4px; }
+.aw-alert-meta { font-size: .6875rem; color: var(--aw-text-subtle); margin-top: 6px; font-variant-numeric: tabular-nums; }
+
+/* ---------- Hourly timeline ---------- */
+.aw-timeline { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 10px 2px; scrollbar-width: thin;
+  scroll-snap-type: x proximity; }
+.aw-hour { flex: 0 0 74px; border: 1px solid var(--aw-border); border-radius: var(--aw-radius-sm);
+  background: var(--aw-surface); padding: 8px 6px; text-align: center; font-variant-numeric: tabular-nums;
+  scroll-snap-align: start; }
+.aw-hour.aw-now { border-color: var(--aw-accent); background: var(--aw-accent-soft); }
+.aw-hour .t { font-size: .6875rem; color: var(--aw-text-muted); }
+.aw-hour .aw-icon { font-size: 22px; color: var(--aw-accent); margin: 4px 0; }
+.aw-hour .v { font-size: .9375rem; font-weight: 650; color: var(--aw-text); }
+.aw-hour .s { font-size: .6875rem; color: var(--aw-text-muted); line-height: 1.5; }
+
+/* ---------- Key/value list ---------- */
+.aw-kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: .8125rem; }
+.aw-kv .k { color: var(--aw-text-muted); }
+.aw-kv .v { color: var(--aw-text); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+/* ---------- Editorial (report) ---------- */
+.aw-report { background: var(--aw-surface); border: 1px solid var(--aw-border); border-radius: var(--aw-radius-lg);
+  padding: 28px 32px; box-shadow: var(--aw-shadow); }
+.aw-report .kicker { font-size: .6875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--aw-accent); }
+.aw-report h2 { font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif; font-size: 1.75rem !important; line-height: 1.2;
+  font-weight: 600 !important; margin: 6px 0 10px 0 !important; color: var(--aw-text); padding: 0 !important; letter-spacing: -0.01em; }
+.aw-report .dek { font-size: 1rem; line-height: 1.7; color: var(--aw-text); max-width: 74ch; }
+.aw-report .byline { font-size: .75rem; color: var(--aw-text-muted); border-top: 1px solid var(--aw-border);
+  border-bottom: 1px solid var(--aw-border); padding: 8px 0; margin: 14px 0; display: flex; gap: 14px; flex-wrap: wrap; }
+.aw-report ul { margin: 6px 0 0 0; padding-left: 18px; }
+.aw-report li { font-size: .875rem; line-height: 1.65; color: var(--aw-text); }
+
+/* ---------- Logs ---------- */
+.aw-log { font-family: var(--aw-font-mono); font-size: .75rem; line-height: 1.6; background: var(--aw-background);
+  border: 1px solid var(--aw-border); border-radius: var(--aw-radius-sm); padding: 10px 12px; max-height: 420px;
+  overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.aw-log .lv-ERROR { color: var(--aw-critical); } .aw-log .lv-WARNING { color: var(--aw-warning); }
+.aw-log .lv-INFO { color: var(--aw-accent); } .aw-log .lv-DEBUG { color: var(--aw-text-subtle); }
+.aw-log .ts { color: var(--aw-text-subtle); }
+
+/* ====================================================================== Intelligence patterns */
+/* Insight feed: statement, detail, basis chip and disclosable evidence. */
+.aw-insights { display: flex; flex-direction: column; gap: 8px; }
+.aw-insight { display: flex; gap: 12px; align-items: flex-start; padding: 11px 14px; background: var(--aw-surface);
+  border: 1px solid var(--aw-border); border-radius: var(--aw-radius-md); box-shadow: var(--aw-shadow); }
+.aw-insight-icon { flex: none; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
+  color: var(--aw-tone); background: color-mix(in srgb, var(--aw-tone) 12%, transparent); }
+.aw-insight-body { min-width: 0; flex: 1; }
+.aw-insight-title { font-size: .85rem; font-weight: 600; color: var(--aw-text); display: flex; gap: 8px;
+  justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
+.aw-insight-when { font-size: .7rem; font-weight: 600; color: var(--aw-text-subtle); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.aw-insight-detail { font-size: .8rem; color: var(--aw-text-muted); margin-top: 2px; line-height: 1.5; }
+.aw-insight-foot { display: flex; gap: 8px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
+.aw-insight-empty { box-shadow: none; border-style: dashed; }
+.aw-evidence { font-size: .72rem; color: var(--aw-text-muted); }
+.aw-evidence summary { cursor: pointer; color: var(--aw-accent); font-weight: 600; list-style: none; display: inline-flex; gap: 4px; align-items: center; }
+.aw-evidence summary::-webkit-details-marker { display: none; }
+.aw-evidence summary::before { content: "›"; display: inline-block; transition: transform .15s var(--aw-ease); }
+.aw-evidence[open] summary::before { transform: rotate(90deg); }
+.aw-evidence ul { margin: 4px 0 0 0; padding-left: 16px; }
+.aw-evidence li { font-family: var(--aw-font-mono); font-size: .7rem; line-height: 1.6; }
+
+/* Executive summary. */
+.aw-summary { border: 1px solid var(--aw-border); border-radius: var(--aw-radius-md); padding: 14px 16px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--aw-tone) 6%, var(--aw-surface)), var(--aw-surface));
+  box-shadow: var(--aw-shadow); }
+.aw-summary-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+.aw-summary-title { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--aw-tone);
+  display: inline-flex; gap: 6px; align-items: center; }
+.aw-summary ul { margin: 0; padding-left: 18px; }
+.aw-summary li { font-size: .875rem; color: var(--aw-text); line-height: 1.6; }
+
+/* Reliability factors: no combined score, each factor carries its evidence. */
+.aw-factors { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.aw-factor { border: 1px solid var(--aw-border); border-top: 2px solid var(--aw-tone); border-radius: var(--aw-radius-sm);
+  padding: 10px 12px; background: var(--aw-surface); }
+.aw-factor-label { font-size: .72rem; font-weight: 650; color: var(--aw-text-muted); display: flex; gap: 6px; align-items: center; }
+.aw-factor-label .aw-icon { color: var(--aw-tone); }
+.aw-factor-value::first-letter { text-transform: uppercase; }
+.aw-factor-value { font-size: .9rem; font-weight: 600; color: var(--aw-text); margin-top: 4px; }
+.aw-factor-evidence { font-size: .72rem; color: var(--aw-text-muted); margin-top: 3px; line-height: 1.45; }
+
+/* Compact stat strip (replaces rows of heavy cards for secondary KPIs). */
+.aw-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border: 1px solid var(--aw-border);
+  border-radius: var(--aw-radius-md); background: var(--aw-surface); overflow: hidden; box-shadow: var(--aw-shadow); }
+.aw-stat { padding: 10px 14px; border-right: 1px solid var(--aw-border); min-width: 0; }
+.aw-stat:last-child { border-right: 0; }
+.aw-stat-label { font-size: .68rem; font-weight: 650; color: var(--aw-text-subtle); text-transform: uppercase; letter-spacing: .07em; }
+.aw-stat-value { font-size: 1.15rem; font-weight: 650; color: var(--aw-text); font-variant-numeric: tabular-nums; margin-top: 2px; letter-spacing: -0.01em; }
+.aw-stat-sub { font-size: .72rem; color: var(--aw-text-muted); margin-top: 1px; }
+
+/* Explanatory callout for non-technical readers. */
+.aw-callout { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: var(--aw-radius-sm);
+  background: color-mix(in srgb, var(--aw-tone) 7%, transparent); border: 1px solid color-mix(in srgb, var(--aw-tone) 22%, transparent);
+  font-size: .8rem; color: var(--aw-text); line-height: 1.55; }
+.aw-callout .aw-icon { color: var(--aw-tone); margin-top: 1px; }
+.aw-callout-title { font-weight: 650; color: var(--aw-text); margin-bottom: 1px; }
+.aw-footnote { font-size: .72rem; color: var(--aw-text-subtle); margin-top: 6px; line-height: 1.5; }
+
+/* Data table for small, styled tables (readiness, comparisons). */
+.aw-table { margin: 0 !important; width: 100%; border-collapse: collapse; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.aw-table th, .aw-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--aw-border); vertical-align: middle; }
+.aw-table thead th { font-size: .68rem; text-transform: uppercase; letter-spacing: .07em; color: var(--aw-text-subtle); font-weight: 650; }
+.aw-table tbody th { font-weight: 600; color: var(--aw-text); }
+.aw-table td.num, .aw-table th.num { text-align: right; }
+.aw-table tbody tr:hover { background: color-mix(in srgb, var(--aw-text) 3%, transparent); }
+.aw-table-wrap { border: 1px solid var(--aw-border); border-radius: var(--aw-radius-md); background: var(--aw-surface);
+  overflow-x: auto; box-shadow: var(--aw-shadow); }
+/* Shadows at the edges appear only while there is more table to scroll to on that side. */
+.aw-table-wrap { background:
+    linear-gradient(to right, var(--aw-surface) 40%, transparent) left / 32px 100% no-repeat local,
+    linear-gradient(to left, var(--aw-surface) 40%, transparent) right / 32px 100% no-repeat local,
+    linear-gradient(to right, color-mix(in srgb, var(--aw-text) 26%, transparent), transparent) left / 12px 100% no-repeat scroll,
+    linear-gradient(to left, color-mix(in srgb, var(--aw-text) 26%, transparent), transparent) right / 12px 100% no-repeat scroll,
+    var(--aw-surface); }
+.aw-table-wrap .aw-table tr:last-child th, .aw-table-wrap .aw-table tr:last-child td { border-bottom: 0; }
+
+/* ====================================================================== Sidebar blocks */
+.aw-side-city { border: 1px solid var(--aw-border); border-radius: var(--aw-radius-md); padding: 10px 12px;
+  background: var(--aw-surface); font-size: .75rem; color: var(--aw-text-muted); line-height: 1.6; }
+.aw-side-city .n { font-size: .85rem; font-weight: 600; color: var(--aw-text); display: flex; gap: 6px; align-items: center; }
+.aw-side-city .r { display: flex; gap: 6px; align-items: center; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.aw-side-foot { font-size: .6875rem; color: var(--aw-text-subtle); line-height: 1.7; }
+.aw-side-foot .aw-chip { margin-bottom: 4px; }
+
+/* ====================================================================== Author signature */
+/* Engraved plate: hairline frame, inner shade above and light below, matching text relief. */
+.aw-sign { margin-top: 14px; padding: 9px 12px; text-align: center;
+  border: 1px solid var(--aw-border); border-radius: var(--aw-radius-md);
+  background: color-mix(in srgb, var(--aw-surface) 80%, var(--aw-background));
+  box-shadow: inset 0 1px 2px var(--aw-engrave-cut), 0 1px 0 var(--aw-engrave-lip); }
+.aw-sign-text { display: block; font-size: .6875rem; line-height: 1.65; letter-spacing: .02em; color: var(--aw-text-muted);
+  text-shadow: 0 1px 0 var(--aw-engrave-lip); text-wrap: balance; }
+.aw-sign a.aw-sign-name { display: inline-block; padding: 2px 0; white-space: nowrap; font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif; font-style: italic;
+  font-size: 1.14em; font-weight: 600; letter-spacing: .01em; color: var(--aw-text); text-decoration: underline;
+  text-decoration-color: var(--aw-accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.aw-sign a.aw-sign-name:hover { color: var(--aw-accent); }
+.aw-sign-lg { margin: 12px 0; padding: 14px 18px; }
+.aw-sign-lg .aw-sign-text { font-size: .9rem; }
+.aw-about { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--aw-border); }
+[data-testid="stMarkdownContainer"] .aw-about h2 { font-size: .95rem; margin: 0 0 4px; padding: 0; }
+[data-testid="stMarkdownContainer"] .aw-about p { font-size: .8rem; color: var(--aw-text-muted); margin: 0; }
+
+/* ====================================================================== Accessibility */
+a:focus-visible, button:focus-visible, [role="button"]:focus-visible, [tabindex]:focus-visible,
+input:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--aw-accent) !important; outline-offset: 2px; border-radius: 4px; }
+.aw-timeline:focus-visible, .aw-log:focus-visible { outline: 2px solid var(--aw-accent); }
+.aw-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+/* ====================================================================== Responsive */
+/* Below this width the source group wraps to its own row: align it with the first row. */
+@media (max-width: 1640px) {
+  .aw-context .aw-ctx-end { margin-left: -1px; }
+}
+@media (max-width: 1100px) {
+  .aw-hero-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .block-container { padding-left: .75rem !important; padding-right: .75rem !important; padding-top: 3.25rem !important; }
+  .aw-hero { padding: 16px; }
+  .aw-hero::after { opacity: .3; }
+  .aw-hero-temp { font-size: 2.5rem; }
+  .aw-hero-temp .aw-icon { font-size: 40px; }
+  .aw-report { padding: 18px; }
+  .aw-report h2 { font-size: 1.375rem !important; }
+  .aw-card-value { font-size: 1.375rem; }
+  .aw-context { padding: 6px 4px; }
+  .aw-context .aw-ctx-item { padding: 2px 8px; border-left: 0; }
+  /* Wide tables scroll sideways at a readable width instead of stacking words vertically. */
+  .aw-table-wrap .aw-table { min-width: 720px; }
+  .aw-table-wrap::before { content: "Scroll sideways for more columns \2192"; content: "Scroll sideways for more columns \2192" / "";
+    position: sticky; left: 0; display: block; width: max-content; padding: 6px 12px 0;
+    font-size: .72rem; color: var(--aw-text-muted); }
+  .aw-table-wrap.aw-table-fit .aw-table { min-width: 0; }
+  .aw-table-wrap.aw-table-fit th, .aw-table-wrap.aw-table-fit td { padding-left: 8px; padding-right: 8px; }
+  .aw-table-wrap.aw-table-fit::before { content: none; }
+  .aw-stat { border-right: 0; border-bottom: 1px solid var(--aw-border); }
+  .aw-pagehead h1.aw-title { font-size: 1.2rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+/* Streamlit resets list display inside markdown; restore layout for our own lists. */
+[data-testid="stMarkdownContainer"] ul.aw-ag-legend, [data-testid="stMarkdownContainer"] ul.aw-aq-legend,
+[data-testid="stMarkdownContainer"] .aw-dr-steps, [data-testid="stMarkdownContainer"] .aw-rp-toc ol { display: flex; }
+[data-testid="stMarkdownContainer"] .aw-mp-lims { display: grid; }
+/* Per-heading copy-link buttons add a dozen tab stops per page and have no use here. */
+[data-testid="stHeaderActionElements"] { display: none !important; }

@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=77,<83"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentweather"
+version = "0.1.0"
+description = "A multi-city weather and air-quality forecasting foundation"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "httpx>=0.28,<0.29",
+    "pydantic>=2.11,<3",
+    "pydantic-settings>=2.9,<3",
+    "python-dotenv>=1.1,<2",
+    "PyYAML>=6.0.2,<7",
+    "tzdata>=2025.2",
+    "timezonefinder==8.2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<9", "ruff>=0.11,<0.16"]
+orchestration = ["langgraph>=1.0,<1.1"]
+storage = ["hopsworks[python]==5.2.5"]
+analysis = [
+    "numpy>=1.26,<2.3",
+    "pandas>=2.2,<2.3",
+    "scipy>=1.13,<1.16",
+    "statsmodels>=0.14.4,<0.15",
+    "plotly>=6.1,<7",
+]
+ml = [
+    "numpy>=1.26,<2.3",
+    "pandas>=2.2,<2.3",
+    "scikit-learn>=1.6,<1.8",
+    "scipy>=1.13,<1.16",
+    "shap>=0.47,<0.49",
+    "statsmodels>=0.14.4,<0.15",
+]
+dashboard = ["plotly>=6.1,<7", "streamlit>=1.45,<2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = [".python-runtime"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["live: explicitly opted-in provider connectivity checks"]

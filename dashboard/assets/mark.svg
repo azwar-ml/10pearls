@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="AgentWeather">
+  <defs>
+    <linearGradient id="awg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4CC2F1"/><stop offset="1" stop-color="#7C83F2"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="#0B1628"/>
+  <g fill="none" stroke="url(#awg)" stroke-linecap="round">
+    <path d="M6 22.5c2.2-6.6 7-10.5 12.6-10.5 3 0 5.6 1 7.4 2.7" stroke-width="2"/>
+    <path d="M9.6 24.2c1.6-4.4 4.8-7 8.6-7 2.1 0 3.9.7 5.2 1.9" stroke-width="2" opacity=".75"/>
+    <path d="M13.4 25.6c.9-2.2 2.6-3.5 4.6-3.5 1.1 0 2.1.4 2.9 1" stroke-width="2" opacity=".5"/>
+  </g>
+  <circle cx="24" cy="9" r="3" fill="#4CC2F1"/>
+  <circle cx="24" cy="9" r="5.2" fill="none" stroke="#4CC2F1" stroke-opacity=".35" stroke-width="1.2"/>
+</svg>

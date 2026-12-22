@@ -1,0 +1,5 @@
+# Resolve the scientific stack with the selected Hopsworks SDK.
+-e .[ml,storage]
+# Linux and Windows CPU wheels are available from the explicit PyTorch index.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu

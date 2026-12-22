@@ -1,0 +1,919 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Contribution": {
+      "additionalProperties": false,
+      "properties": {
+        "valid_at": {
+          "format": "date-time",
+          "title": "Valid At",
+          "type": "string"
+        },
+        "raw_prediction": {
+          "title": "Raw Prediction",
+          "type": "number"
+        },
+        "contributions": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Contributions",
+          "type": "object"
+        }
+      },
+      "required": [
+        "valid_at",
+        "raw_prediction",
+        "contributions"
+      ],
+      "title": "Contribution",
+      "type": "object"
+    },
+    "CounterHealth": {
+      "additionalProperties": false,
+      "properties": {
+        "total": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Total"
+        },
+        "measured_runs": {
+          "title": "Measured Runs",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total",
+        "measured_runs"
+      ],
+      "title": "CounterHealth",
+      "type": "object"
+    },
+    "Coverage": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "observed",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "expected_hours": {
+          "title": "Expected Hours",
+          "type": "integer"
+        },
+        "released_hours": {
+          "title": "Released Hours",
+          "type": "integer"
+        },
+        "pending_hours": {
+          "title": "Pending Hours",
+          "type": "integer"
+        },
+        "missing_hours": {
+          "title": "Missing Hours",
+          "type": "integer"
+        },
+        "coverage_fraction": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Coverage Fraction"
+        }
+      },
+      "required": [
+        "status",
+        "expected_hours",
+        "released_hours",
+        "pending_hours",
+        "missing_hours",
+        "coverage_fraction"
+      ],
+      "title": "Coverage",
+      "type": "object"
+    },
+    "ExecutionHealth": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "agents",
+            "ingestion"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "domain": {
+          "enum": [
+            "private_review",
+            "retrospective_reference",
+            "dry_run"
+          ],
+          "title": "Domain",
+          "type": "string"
+        },
+        "start": {
+          "format": "date-time",
+          "title": "Start",
+          "type": "string"
+        },
+        "end_exclusive": {
+          "format": "date-time",
+          "title": "End Exclusive",
+          "type": "string"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "state": {
+          "enum": [
+            "observed",
+            "unavailable"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "status_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "available",
+              "partial",
+              "unavailable",
+              "experimental",
+              "success",
+              "failed"
+            ]
+          },
+          "title": "Status Counts",
+          "type": "object"
+        },
+        "issue_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Issue Counts",
+          "type": "object"
+        },
+        "latency": {
+          "$ref": "#/$defs/Latency"
+        },
+        "stage_metrics": {
+          "additionalProperties": {
+            "$ref": "#/$defs/StageHealth"
+          },
+          "title": "Stage Metrics",
+          "type": "object"
+        },
+        "wording_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Wording Counts",
+          "type": "object"
+        },
+        "counts": {
+          "additionalProperties": {
+            "$ref": "#/$defs/CounterHealth"
+          },
+          "title": "Counts",
+          "type": "object"
+        },
+        "latest_execution_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Latest Execution At"
+        }
+      },
+      "required": [
+        "kind",
+        "domain",
+        "start",
+        "end_exclusive",
+        "truncated",
+        "state",
+        "status_counts",
+        "issue_counts",
+        "latency",
+        "stage_metrics",
+        "wording_counts",
+        "counts",
+        "latest_execution_at"
+      ],
+      "title": "ExecutionHealth",
+      "type": "object"
+    },
+    "Explanation": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "explained",
+            "unsupported"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "const": "tree_shap_path_dependent",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Method"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "enum": [
+                "raw_probability_fraction",
+                "raw_target_unit"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale"
+        },
+        "count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Count"
+        },
+        "expected_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Value"
+        },
+        "maximum_additivity_error": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum Additivity Error"
+        },
+        "sample_mean_absolute": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sample Mean Absolute"
+        },
+        "points": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Contribution"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Points"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Explanation",
+      "type": "object"
+    },
+    "FeatureShift": {
+      "additionalProperties": false,
+      "properties": {
+        "feature": {
+          "title": "Feature",
+          "type": "string"
+        },
+        "reference_count": {
+          "title": "Reference Count",
+          "type": "integer"
+        },
+        "recent_count": {
+          "title": "Recent Count",
+          "type": "integer"
+        },
+        "ks_distance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ks Distance"
+        },
+        "threshold": {
+          "title": "Threshold",
+          "type": "number"
+        },
+        "status": {
+          "enum": [
+            "stable",
+            "drift",
+            "insufficient_data"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "feature",
+        "reference_count",
+        "recent_count",
+        "ks_distance",
+        "threshold",
+        "status"
+      ],
+      "title": "FeatureShift",
+      "type": "object"
+    },
+    "Latency": {
+      "additionalProperties": false,
+      "properties": {
+        "sample_count": {
+          "title": "Sample Count",
+          "type": "integer"
+        },
+        "p50_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "P50 Ms"
+        },
+        "p95_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "P95 Ms"
+        },
+        "max_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Ms"
+        }
+      },
+      "required": [
+        "sample_count",
+        "p50_ms",
+        "p95_ms",
+        "max_ms"
+      ],
+      "title": "Latency",
+      "type": "object"
+    },
+    "Output": {
+      "enum": [
+        "aqi",
+        "temperature_c",
+        "precipitation_mm",
+        "rain_probability_pct",
+        "humidity_pct",
+        "uv_index",
+        "wind_speed_kmh",
+        "wind_direction_deg"
+      ],
+      "title": "Output",
+      "type": "string"
+    },
+    "Performance": {
+      "additionalProperties": false,
+      "properties": {
+        "output": {
+          "$ref": "#/$defs/Output"
+        },
+        "horizon_hours": {
+          "maximum": 24,
+          "minimum": 1,
+          "title": "Horizon Hours",
+          "type": "integer"
+        },
+        "primary_metric": {
+          "title": "Primary Metric",
+          "type": "string"
+        },
+        "reference": {
+          "$ref": "#/$defs/PerformanceWindow"
+        },
+        "recent": {
+          "$ref": "#/$defs/PerformanceWindow"
+        },
+        "relative_degradation": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Relative Degradation"
+        },
+        "threshold": {
+          "title": "Threshold",
+          "type": "number"
+        },
+        "status": {
+          "enum": [
+            "stable",
+            "drift",
+            "insufficient_data"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "output",
+        "horizon_hours",
+        "primary_metric",
+        "reference",
+        "recent",
+        "relative_degradation",
+        "threshold",
+        "status"
+      ],
+      "title": "Performance",
+      "type": "object"
+    },
+    "PerformanceWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "issued": {
+          "title": "Issued",
+          "type": "integer"
+        },
+        "paired": {
+          "title": "Paired",
+          "type": "integer"
+        },
+        "pending": {
+          "title": "Pending",
+          "type": "integer"
+        },
+        "missing_label": {
+          "title": "Missing Label",
+          "type": "integer"
+        },
+        "missing_prediction": {
+          "title": "Missing Prediction",
+          "type": "integer"
+        },
+        "wet_events": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Wet Events"
+        },
+        "eligible_for_drift": {
+          "title": "Eligible For Drift",
+          "type": "boolean"
+        },
+        "metrics": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Metrics",
+          "type": "object"
+        }
+      },
+      "required": [
+        "issued",
+        "paired",
+        "pending",
+        "missing_label",
+        "missing_prediction",
+        "wet_events",
+        "eligible_for_drift",
+        "metrics"
+      ],
+      "title": "PerformanceWindow",
+      "type": "object"
+    },
+    "ReferenceEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "const": "retrospective_era5_reference",
+          "default": "retrospective_era5_reference",
+          "title": "Domain",
+          "type": "string"
+        },
+        "attribution": {
+          "const": "Open-Meteo ERA5 / Copernicus Climate Change Service",
+          "default": "Open-Meteo ERA5 / Copernicus Climate Change Service",
+          "title": "Attribution",
+          "type": "string"
+        },
+        "dataset_version": {
+          "title": "Dataset Version",
+          "type": "string"
+        },
+        "city_id": {
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+          "title": "City Id",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "family": {
+          "const": "random_forest",
+          "default": "random_forest",
+          "title": "Family",
+          "type": "string"
+        },
+        "feature_signature": {
+          "title": "Feature Signature",
+          "type": "string"
+        },
+        "policy_sha256": {
+          "title": "Policy Sha256",
+          "type": "string"
+        },
+        "report_sha256": {
+          "title": "Report Sha256",
+          "type": "string"
+        },
+        "dataset_manifest_sha256": {
+          "title": "Dataset Manifest Sha256",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        },
+        "windows": {
+          "$ref": "#/$defs/Windows"
+        },
+        "feature_drift": {
+          "items": {
+            "$ref": "#/$defs/FeatureShift"
+          },
+          "title": "Feature Drift",
+          "type": "array"
+        },
+        "performance": {
+          "items": {
+            "$ref": "#/$defs/Performance"
+          },
+          "title": "Performance",
+          "type": "array"
+        },
+        "coverage": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Coverage"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/Output"
+          },
+          "title": "Coverage",
+          "type": "object"
+        },
+        "explanation_origin": {
+          "format": "date-time",
+          "title": "Explanation Origin",
+          "type": "string"
+        },
+        "explanations": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Explanation"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/Output"
+          },
+          "title": "Explanations",
+          "type": "object"
+        },
+        "unsupported_explanation_families": {
+          "default": [
+            "sarimax",
+            "lstm"
+          ],
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "const": "sarimax",
+              "type": "string"
+            },
+            {
+              "const": "lstm",
+              "type": "string"
+            }
+          ],
+          "title": "Unsupported Explanation Families",
+          "type": "array"
+        }
+      },
+      "required": [
+        "dataset_version",
+        "city_id",
+        "run_id",
+        "feature_signature",
+        "policy_sha256",
+        "report_sha256",
+        "dataset_manifest_sha256",
+        "version",
+        "windows",
+        "feature_drift",
+        "performance",
+        "coverage",
+        "explanation_origin",
+        "explanations"
+      ],
+      "title": "ReferenceEvidence",
+      "type": "object"
+    },
+    "StageHealth": {
+      "additionalProperties": false,
+      "properties": {
+        "sample_count": {
+          "title": "Sample Count",
+          "type": "integer"
+        },
+        "p50_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "P50 Ms"
+        },
+        "p95_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "P95 Ms"
+        },
+        "max_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Ms"
+        },
+        "outcomes": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Outcomes",
+          "type": "object"
+        },
+        "decisions": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Decisions",
+          "type": "object"
+        }
+      },
+      "required": [
+        "sample_count",
+        "p50_ms",
+        "p95_ms",
+        "max_ms",
+        "outcomes",
+        "decisions"
+      ],
+      "title": "StageHealth",
+      "type": "object"
+    },
+    "Windows": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "format": "date-time",
+          "title": "Start",
+          "type": "string"
+        },
+        "recent_start": {
+          "format": "date-time",
+          "title": "Recent Start",
+          "type": "string"
+        },
+        "end": {
+          "format": "date-time",
+          "title": "End",
+          "type": "string"
+        },
+        "evaluated_as_of": {
+          "format": "date-time",
+          "title": "Evaluated As Of",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "recent_start",
+        "end",
+        "evaluated_as_of"
+      ],
+      "title": "Windows",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "city_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+      "title": "City Id",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "scope": {
+      "const": "private_review",
+      "default": "private_review",
+      "title": "Scope",
+      "type": "string"
+    },
+    "production_promotion": {
+      "const": "blocked",
+      "default": "blocked",
+      "title": "Production Promotion",
+      "type": "string"
+    },
+    "operational_drift": {
+      "const": "insufficient_data",
+      "default": "insufficient_data",
+      "title": "Operational Drift",
+      "type": "string"
+    },
+    "retraining_eligible": {
+      "const": false,
+      "default": false,
+      "title": "Retraining Eligible",
+      "type": "boolean"
+    },
+    "disabled_ml_targets": {
+      "default": [
+        "aqi",
+        "uv_index"
+      ],
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "const": "aqi",
+          "type": "string"
+        },
+        {
+          "const": "uv_index",
+          "type": "string"
+        }
+      ],
+      "title": "Disabled Ml Targets",
+      "type": "array"
+    },
+    "executions": {
+      "items": {
+        "$ref": "#/$defs/ExecutionHealth"
+      },
+      "title": "Executions",
+      "type": "array"
+    },
+    "reference": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReferenceEvidence"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "city_id",
+    "generated_at",
+    "executions"
+  ],
+  "title": "MonitoringReport",
+  "type": "object"
+}

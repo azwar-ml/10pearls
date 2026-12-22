@@ -1,0 +1,41 @@
+/* Weather Overview (prefix aw-ov-). Colours come only from --aw-* variables. */
+
+/* Hero refinements */
+.aw-ov-hero { margin-bottom: 8px; }
+.aw-ov-fact-note { text-transform: none !important; letter-spacing: 0 !important; font-weight: 500 !important; }
+
+/* Provenance strip: source credibility + freshness in one quiet line */
+.aw-ov-prov { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 4px 0 14px; }
+.aw-ov-prov-age { font-size: .75rem; color: var(--aw-text-muted); font-variant-numeric: tabular-nums; }
+
+/* Next-24h strip sparklines */
+.aw-ov-spark { margin-top: 6px; }
+.aw-ov-spark .aw-spark { height: 22px; margin-top: 0; }
+
+/* "At this hour" panel */
+.aw-ov-hour { border: 1px solid var(--aw-border); border-left: 3px solid var(--aw-accent);
+  border-radius: var(--aw-radius-md); background: var(--aw-surface); padding: 12px 14px; margin: 4px 0 14px;
+  box-shadow: var(--aw-shadow); }
+.aw-ov-hour-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: .875rem;
+  color: var(--aw-text); margin-bottom: 10px; }
+.aw-ov-hour-head .aw-icon { color: var(--aw-accent); }
+.aw-ov-hour-head span:last-child { margin-left: auto; font-size: .72rem; color: var(--aw-text-muted); }
+.aw-ov-hc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 14px; }
+.aw-ov-hc { min-width: 0; border-top: 1px solid var(--aw-border); padding-top: 8px; }
+.aw-ov-hc-label { font-size: .66rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--aw-text-subtle); }
+.aw-ov-hc-value { display: flex; align-items: center; gap: 6px; font-size: 1.15rem; font-weight: 650;
+  color: var(--aw-text); font-variant-numeric: tabular-nums; margin: 2px 0 4px; }
+.aw-ov-hc .aw-badge { margin-bottom: 3px; }
+.aw-ov-hc-sub { font-size: .7rem; color: var(--aw-text-muted); line-height: 1.4; overflow-wrap: anywhere; }
+.aw-ov-arrow { color: var(--aw-accent); flex: none; }
+
+.aw-ov-report-head { font-weight: 650; font-size: 1rem; margin-top: 8px; }
+
+@media (max-width: 640px) {
+  .aw-ov-hc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .aw-ov-hour-head span:last-child { margin-left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aw-ov-hour { transition: border-color .2s var(--aw-ease); }
+}

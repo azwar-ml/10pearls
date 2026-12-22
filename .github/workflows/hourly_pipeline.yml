@@ -1,0 +1,20 @@
+name: Hourly pipeline template
+
+# Use an hourly UTC schedule with a durable watermark and per-city run lock.
+# Future entry point: agentweather.pipelines.hourly_pipeline
+on:
+  workflow_dispatch:
+    inputs:
+      window_utc:
+        description: Optional UTC hour for an explicit recovery run
+        type: string
+        required: false
+
+permissions: {}
+
+jobs:
+  phase-status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo 'Phase 00 template. No pipeline is executed.'

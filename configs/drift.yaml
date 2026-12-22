@@ -1,0 +1,7 @@
+schema_version: 1
+reference_days: 30
+recent_days: 7
+minimum_samples: 72
+feature_ks_threshold: 0.25
+performance_degradation_fraction: 0.20
+retraining_cooldown_hours: 168

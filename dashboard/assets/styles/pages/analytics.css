@@ -1,0 +1,26 @@
+/* Data Analytics page (prefix aw-an-). Colours come from --aw-* variables only. */
+.aw-an-take {
+  display: flex; gap: 8px; align-items: flex-start; margin: 4px 0 10px; padding: 8px 12px;
+  border-left: 2px solid var(--aw-accent); background: var(--aw-accent-soft);
+  border-radius: 0 var(--aw-radius-sm) var(--aw-radius-sm) 0;
+  font-size: .8rem; line-height: 1.5; color: var(--aw-text);
+}
+.aw-an-take .aw-icon { color: var(--aw-accent); margin-top: 1px; flex: none; }
+
+.aw-an-selection {
+  display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 10px; padding: 6px 2px;
+  font-size: .78rem; color: var(--aw-text-muted); font-variant-numeric: tabular-nums;
+  border-bottom: 1px solid var(--aw-border);
+}
+.aw-an-selection b { color: var(--aw-text); font-weight: 650; }
+
+.aw-an-sources { margin-top: 10px; }
+.aw-an-sources .aw-table td { white-space: nowrap; }
+.aw-an-sources .aw-table th[scope="row"] { white-space: nowrap; }
+.aw-an-sources .aw-table .aw-chip { white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .aw-an-selection { flex-direction: column; gap: 2px; }
+}
+
+.aw-an-meta { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:6px 0 2px; font-size:.75rem; color:var(--aw-text-muted); }

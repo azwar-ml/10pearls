@@ -1,0 +1,11 @@
+/* Global Locations (prefix aw-gl-). Colours only from --aw-* variables. */
+
+.aw-gl-inspect { padding-top: 10px; }
+.aw-gl-name { font-size: 1rem; margin-bottom: 8px; color: var(--aw-text); }
+.aw-gl-name b { font-weight: 650; margin-right: 6px; }
+.aw-gl-sources { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 8px 0 10px;
+  font-size: .8rem; color: var(--aw-text-muted); }
+.aw-gl-sub { font-size: .7rem; font-weight: 500; color: var(--aw-text-muted); margin-top: 1px; white-space: nowrap; }
+.aw-table-wrap:focus-visible { outline: 2px solid var(--aw-accent); outline-offset: 2px; }
+.aw-gl-sources .aw-badge { margin-left: 4px; }
+.aw-table td.num { white-space: nowrap; }

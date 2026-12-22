@@ -1,0 +1,11 @@
+schema_version: 1
+# Preliminary development defaults. Review before enabling public alerts.
+audiences: [general_public, sensitive_groups, outdoor_workers]
+rules:
+  aqi_high: {category: air_quality, output: aqi, operator: gte, threshold: 151, severity: high}
+  heat: {category: temperature, output: temperature_c, operator: gte, threshold: 40, severity: high}
+  heavy_rain: {category: precipitation, output: precipitation_mm, operator: gte, threshold: 20, severity: high}
+  likely_rain: {category: precipitation, output: rain_probability_pct, operator: gte, threshold: 80, severity: advisory}
+  humidity_high: {category: humidity, output: humidity_pct, operator: gte, threshold: 90, severity: advisory}
+  uv_high: {category: uv, output: uv_index, operator: gte, threshold: 8, severity: high}
+  strong_wind: {category: wind, output: wind_speed_kmh, operator: gte, threshold: 55, severity: high}

@@ -1,0 +1,8 @@
+.aw-xai-lead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 2px 0 6px; color: var(--aw-text-muted); font-size: .85rem; }
+.aw-xai-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.aw-xai-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 6px; }
+.aw-xai-key { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; color: var(--aw-text-muted); }
+.aw-xai-key .aw-icon { color: var(--aw-tone); }
+div[data-testid="stMarkdownContainer"] p.aw-xai-takeaway, .aw-xai-takeaway { margin: 4px 0 10px; font-size: .8rem !important; color: var(--aw-text-muted) !important; line-height: 1.5; margin: 0 0 12px !important; }
+.aw-xai-source { margin-left: 4px; padding: 1px 7px; border: 1px solid var(--aw-border); border-radius: 999px; font-size: .68rem; color: var(--aw-text-subtle); white-space: nowrap; }
+div[data-testid="stMarkdownContainer"] h3.aw-xai-h3, .aw-xai-h3 { margin: 4px 0 6px; font-size: .9rem !important; font-weight: 650; color: var(--aw-text); padding: 0 !important; line-height: 1.3; }

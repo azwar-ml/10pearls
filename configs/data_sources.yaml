@@ -1,0 +1,15 @@
+schema_version: 1
+timeout_seconds: 10
+max_attempts: 3
+backoff_initial_seconds: 1
+recovery_hours: 24
+providers:
+  openweather:
+    priority: 10
+    enabled: true
+  aqicn:
+    priority: 10
+    enabled: true
+  open_meteo:
+    priority: 20
+    enabled: false

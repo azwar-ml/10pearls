@@ -1,0 +1,6 @@
+schema_version: 1
+lags_hours: [1, 3, 6, 12, 24, 48, 168]
+rolling_windows_hours: [3, 6, 12, 24, 72]
+rain_event_threshold_mm: 0.1
+canonical_aqi_scale: aqicn_reported
+horizon_hours: 24

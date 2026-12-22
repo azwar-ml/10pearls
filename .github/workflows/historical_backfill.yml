@@ -1,0 +1,28 @@
+name: Historical backfill template
+
+# Add explicit city and date inputs, quota estimates, and permission checks.
+# Future entry point: agentweather.data.backfill
+on:
+  workflow_dispatch:
+    inputs:
+      city_id:
+        description: Registered city identifier
+        type: string
+        required: true
+      start_utc:
+        description: Inclusive UTC start in ISO 8601
+        type: string
+        required: true
+      end_utc:
+        description: Exclusive UTC end in ISO 8601
+        type: string
+        required: true
+
+permissions: {}
+
+jobs:
+  phase-status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo 'Phase 00 template. No pipeline is executed.'

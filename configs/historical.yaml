@@ -1,0 +1,29 @@
+schema_version: 1
+chunk_days: 14
+concurrency: 2
+max_requests: 64
+max_days: 365
+sources:
+  open_meteo_era5:
+    availability_days: 100
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    terms_url: https://open-meteo.com/en/terms
+    local_approval: Phase 03 non-commercial education, Open-Meteo ERA5 under CC BY 4.0
+    cloud_approval: null
+cities:
+  lahore:
+    city_id: ow-2232adbc036f53fd6a87dda3
+    city_name: Lahore
+    country_code: PK
+    latitude: 31.5204
+    longitude: 74.3587
+    timezone: Asia/Karachi
+  london:
+    city_id: ow-3691ebd2f5c15ef52bdfe014
+    city_name: London
+    english_name: London
+    country_code: GB
+    region: England
+    latitude: 51.5074456
+    longitude: -0.1277653
+    timezone: Europe/London

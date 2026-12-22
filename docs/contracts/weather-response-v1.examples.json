@@ -1,0 +1,1159 @@
+{
+  "example_only": true,
+  "description": "Synthetic documentation fixtures. Values are invented; do not use as weather evidence.",
+  "examples": {
+    "successful_execution": {
+      "schema_version": 1,
+      "request_id": "shared-request-id",
+      "execution_id": "c799f5ea0b8445928b2a735dfecb72e5",
+      "city": {
+        "latitude": 31.52,
+        "longitude": 74.35,
+        "city_id": "lahore",
+        "name": "Lahore",
+        "country_code": "PK",
+        "timezone": "Asia/Karachi",
+        "status": "pending"
+      },
+      "requested_at": "2026-12-22T09:00:00Z",
+      "evaluated_at": "2026-12-22T09:00:00Z",
+      "status": "available",
+      "promotion": "blocked",
+      "operational_forecast": null,
+      "disabled_ml_targets": [
+        "aqi",
+        "uv_index"
+      ],
+      "observations": [
+        {
+          "aqi": null,
+          "aqi_scale": null,
+          "temperature_c": 41.0,
+          "precipitation_mm": null,
+          "humidity_pct": 50.0,
+          "uv_index": null,
+          "wind_speed_kmh": 25.0,
+          "wind_direction_deg": null,
+          "city_id": "lahore",
+          "source": {
+            "provider": "openweather",
+            "license_url": "https://openweathermap.org/faq",
+            "attribution": "OpenWeather",
+            "scope": "private_session_only",
+            "retention": "disabled"
+          },
+          "product": "weather",
+          "source_kind": "model_estimate",
+          "valid_at": "2026-12-22T09:00:00Z",
+          "retrieved_at": "2026-12-22T09:00:00Z",
+          "issued_at": null,
+          "usable_until": "2026-12-22T12:00:00Z",
+          "rain_probability_pct": null,
+          "precipitation_interval_hours": null,
+          "station_id": null
+        }
+      ],
+      "external_forecasts": [
+        {
+          "aqi": null,
+          "aqi_scale": null,
+          "temperature_c": 41.0,
+          "precipitation_mm": 12.0,
+          "humidity_pct": 50.0,
+          "uv_index": null,
+          "wind_speed_kmh": 25.0,
+          "wind_direction_deg": null,
+          "city_id": "lahore",
+          "source": {
+            "provider": "openweather",
+            "license_url": "https://openweathermap.org/faq",
+            "attribution": "OpenWeather",
+            "scope": "private_session_only",
+            "retention": "disabled"
+          },
+          "product": "forecast",
+          "source_kind": "external_forecast",
+          "valid_at": "2026-12-22T11:00:00Z",
+          "retrieved_at": "2026-12-22T09:00:00Z",
+          "issued_at": null,
+          "usable_until": "2026-12-22T11:00:00Z",
+          "rain_probability_pct": 80.0,
+          "precipitation_interval_hours": 3,
+          "station_id": null
+        }
+      ],
+      "reference_forecast": null,
+      "risks": [
+        {
+          "risk_id": "65bb9dd6f5601fad465d2880",
+          "rule_id": "heat",
+          "basis": "provider_estimate",
+          "output": "temperature_c",
+          "source": {
+            "provider": "openweather",
+            "license_url": "https://openweathermap.org/faq",
+            "attribution": "OpenWeather",
+            "scope": "private_session_only",
+            "retention": "disabled"
+          },
+          "product": "weather",
+          "value": 41.0,
+          "threshold": 40.0,
+          "severity": "advisory",
+          "audiences": [
+            "general_public",
+            "sensitive_groups",
+            "outdoor_workers"
+          ],
+          "valid_at": "2026-12-22T09:00:00Z",
+          "expires_at": "2026-12-22T12:00:00Z",
+          "precipitation_interval_hours": null,
+          "aqi_scale": null,
+          "limitation": "Project screening only. Conditions may vary by site and time."
+        }
+      ],
+      "missing_observation_outputs": [
+        "aqi",
+        "precipitation_mm",
+        "uv_index",
+        "wind_direction_deg"
+      ],
+      "uncertainty": [
+        "Operational ML promotion is blocked.",
+        "Provider issuance is unknown for some outlook points."
+      ],
+      "issues": [],
+      "trace": [
+        {
+          "stage": "supervisor",
+          "outcome": "completed",
+          "code": "route_live",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "acquire",
+          "outcome": "completed",
+          "code": "bounded_provider_operations",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "quality",
+          "outcome": "completed",
+          "code": "provenance_freshness_bounds",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "forecast",
+          "outcome": "skipped",
+          "code": "operational_promotion_blocked",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "verify",
+          "outcome": "completed",
+          "code": "no_experimental_candidate",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "alert",
+          "outcome": "completed",
+          "code": "current_evidence_only",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "drift",
+          "outcome": "skipped",
+          "code": "no_eligible_operational_pairs",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "report",
+          "outcome": "completed",
+          "code": "deterministic",
+          "at": "2026-12-22T09:00:00Z"
+        }
+      ],
+      "report": {
+        "headline": "Current conditions and provider outlook",
+        "facts": [
+          "1 current records and 1 native provider forecast points.",
+          "Current openweather estimate at 2026-12-22T09:00:00+00:00 was 41 \u00b0C.",
+          "Native OpenWeather outlook points range from 41 to 41 \u00b0C.",
+          "temperature_c 41 \u00b0C met a project screening threshold."
+        ],
+        "explanation": "AgentWeather information is for review. Consult your local meteorological authority.",
+        "mode": "deterministic",
+        "official_warning": false
+      }
+    },
+    "partial_availability": {
+      "schema_version": 1,
+      "request_id": "shared-request-id",
+      "execution_id": "2260ce4507cf47558a8de612ce97600b",
+      "city": {
+        "latitude": 31.52,
+        "longitude": 74.35,
+        "city_id": "lahore",
+        "name": "Lahore",
+        "country_code": "PK",
+        "timezone": "Asia/Karachi",
+        "status": "pending"
+      },
+      "requested_at": "2026-12-22T09:00:00Z",
+      "evaluated_at": "2026-12-22T09:00:00Z",
+      "status": "partial",
+      "promotion": "blocked",
+      "operational_forecast": null,
+      "disabled_ml_targets": [
+        "aqi",
+        "uv_index"
+      ],
+      "observations": [
+        {
+          "aqi": null,
+          "aqi_scale": null,
+          "temperature_c": 41.0,
+          "precipitation_mm": null,
+          "humidity_pct": 50.0,
+          "uv_index": null,
+          "wind_speed_kmh": 25.0,
+          "wind_direction_deg": null,
+          "city_id": "lahore",
+          "source": {
+            "provider": "openweather",
+            "license_url": "https://openweathermap.org/faq",
+            "attribution": "OpenWeather",
+            "scope": "private_session_only",
+            "retention": "disabled"
+          },
+          "product": "weather",
+          "source_kind": "model_estimate",
+          "valid_at": "2026-12-22T09:00:00Z",
+          "retrieved_at": "2026-12-22T09:00:00Z",
+          "issued_at": null,
+          "usable_until": "2026-12-22T12:00:00Z",
+          "rain_probability_pct": null,
+          "precipitation_interval_hours": null,
+          "station_id": null
+        }
+      ],
+      "external_forecasts": [],
+      "reference_forecast": null,
+      "risks": [
+        {
+          "risk_id": "65bb9dd6f5601fad465d2880",
+          "rule_id": "heat",
+          "basis": "provider_estimate",
+          "output": "temperature_c",
+          "source": {
+            "provider": "openweather",
+            "license_url": "https://openweathermap.org/faq",
+            "attribution": "OpenWeather",
+            "scope": "private_session_only",
+            "retention": "disabled"
+          },
+          "product": "weather",
+          "value": 41.0,
+          "threshold": 40.0,
+          "severity": "advisory",
+          "audiences": [
+            "general_public",
+            "sensitive_groups",
+            "outdoor_workers"
+          ],
+          "valid_at": "2026-12-22T09:00:00Z",
+          "expires_at": "2026-12-22T12:00:00Z",
+          "precipitation_interval_hours": null,
+          "aqi_scale": null,
+          "limitation": "Project screening only. Conditions may vary by site and time."
+        }
+      ],
+      "missing_observation_outputs": [
+        "aqi",
+        "precipitation_mm",
+        "uv_index",
+        "wind_direction_deg"
+      ],
+      "uncertainty": [
+        "Operational ML promotion is blocked."
+      ],
+      "issues": [],
+      "trace": [
+        {
+          "stage": "supervisor",
+          "outcome": "completed",
+          "code": "route_live",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "acquire",
+          "outcome": "completed",
+          "code": "bounded_provider_operations",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "quality",
+          "outcome": "completed",
+          "code": "provenance_freshness_bounds",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "forecast",
+          "outcome": "skipped",
+          "code": "operational_promotion_blocked",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "verify",
+          "outcome": "completed",
+          "code": "no_experimental_candidate",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "alert",
+          "outcome": "completed",
+          "code": "current_evidence_only",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "drift",
+          "outcome": "skipped",
+          "code": "no_eligible_operational_pairs",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "report",
+          "outcome": "completed",
+          "code": "deterministic",
+          "at": "2026-12-22T09:00:00Z"
+        }
+      ],
+      "report": {
+        "headline": "Limited weather information",
+        "facts": [
+          "1 current records and 0 native provider forecast points.",
+          "Current openweather estimate at 2026-12-22T09:00:00+00:00 was 41 \u00b0C.",
+          "temperature_c 41 \u00b0C met a project screening threshold."
+        ],
+        "explanation": "AgentWeather information is for review. Consult your local meteorological authority.",
+        "mode": "deterministic",
+        "official_warning": false
+      }
+    },
+    "provider_failure": {
+      "schema_version": 1,
+      "request_id": "shared-request-id",
+      "execution_id": "24cc1e74a8cf448b806ad1dd7a566b27",
+      "city": {
+        "latitude": 31.52,
+        "longitude": 74.35,
+        "city_id": "lahore",
+        "name": "Lahore",
+        "country_code": "PK",
+        "timezone": "Asia/Karachi",
+        "status": "pending"
+      },
+      "requested_at": "2026-12-22T09:00:00Z",
+      "evaluated_at": "2026-12-22T09:00:00Z",
+      "status": "unavailable",
+      "promotion": "blocked",
+      "operational_forecast": null,
+      "disabled_ml_targets": [
+        "aqi",
+        "uv_index"
+      ],
+      "observations": [],
+      "external_forecasts": [],
+      "reference_forecast": null,
+      "risks": [],
+      "missing_observation_outputs": [
+        "aqi",
+        "temperature_c",
+        "precipitation_mm",
+        "humidity_pct",
+        "uv_index",
+        "wind_speed_kmh",
+        "wind_direction_deg"
+      ],
+      "uncertainty": [
+        "Operational ML promotion is blocked."
+      ],
+      "issues": [
+        {
+          "stage": "acquire",
+          "code": "rate_limit",
+          "source": "openweather"
+        }
+      ],
+      "trace": [
+        {
+          "stage": "supervisor",
+          "outcome": "completed",
+          "code": "route_live",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "acquire",
+          "outcome": "failed",
+          "code": "bounded_provider_operations",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "quality",
+          "outcome": "completed",
+          "code": "provenance_freshness_bounds",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "forecast",
+          "outcome": "skipped",
+          "code": "operational_promotion_blocked",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "verify",
+          "outcome": "completed",
+          "code": "no_experimental_candidate",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "alert",
+          "outcome": "completed",
+          "code": "current_evidence_only",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "drift",
+          "outcome": "skipped",
+          "code": "no_eligible_operational_pairs",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "report",
+          "outcome": "completed",
+          "code": "deterministic",
+          "at": "2026-12-22T09:00:00Z"
+        }
+      ],
+      "report": {
+        "headline": "Weather information unavailable",
+        "facts": [
+          "No eligible weather data were available for this request."
+        ],
+        "explanation": "AgentWeather information is for review. Consult your local meteorological authority.",
+        "mode": "deterministic",
+        "official_warning": false
+      }
+    },
+    "experimental_forecast": {
+      "schema_version": 1,
+      "request_id": "shared-request-id",
+      "execution_id": "be503c495a9248b8b91a907e13a1bb8f",
+      "city": {
+        "latitude": 31.52,
+        "longitude": 74.35,
+        "city_id": "lahore",
+        "name": "Lahore",
+        "country_code": "PK",
+        "timezone": "Asia/Karachi",
+        "status": "pending"
+      },
+      "requested_at": "2026-12-22T09:00:00Z",
+      "evaluated_at": "2026-12-22T09:00:00Z",
+      "status": "experimental",
+      "promotion": "blocked",
+      "operational_forecast": null,
+      "disabled_ml_targets": [
+        "aqi",
+        "uv_index"
+      ],
+      "observations": [],
+      "external_forecasts": [],
+      "reference_forecast": {
+        "schema_version": 1,
+        "domain": "retrospective_era5_reference",
+        "promotion": "blocked",
+        "city_id": "lahore",
+        "timezone": "Asia/Karachi",
+        "dataset_version": "fixture",
+        "run_id": "fixture",
+        "family": "lstm",
+        "origin": "2025-12-01T00:00:00Z",
+        "fit_cutoff": "2025-11-26T00:00:00Z",
+        "generated_at": "2026-12-22T09:00:00Z",
+        "unavailable_outputs": [
+          "aqi",
+          "uv_index"
+        ],
+        "points": [
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 1,
+            "valid_at": "2025-12-01T01:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          },
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 2,
+            "valid_at": "2025-12-01T02:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          },
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 3,
+            "valid_at": "2025-12-01T03:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          },
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 4,
+            "valid_at": "2025-12-01T04:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          },
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 5,
+            "valid_at": "2025-12-01T05:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          },
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 6,
+            "valid_at": "2025-12-01T06:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          },
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 7,
+            "valid_at": "2025-12-01T07:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          },
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 8,
+            "valid_at": "2025-12-01T08:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          },
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 9,
+            "valid_at": "2025-12-01T09:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          },
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 10,
+            "valid_at": "2025-12-01T10:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          },
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 11,
+            "valid_at": "2025-12-01T11:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          },
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 12,
+            "valid_at": "2025-12-01T12:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          },
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 13,
+            "valid_at": "2025-12-01T13:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          },
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 14,
+            "valid_at": "2025-12-01T14:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          },
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 15,
+            "valid_at": "2025-12-01T15:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          },
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 16,
+            "valid_at": "2025-12-01T16:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          },
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 17,
+            "valid_at": "2025-12-01T17:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          },
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 18,
+            "valid_at": "2025-12-01T18:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          },
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 19,
+            "valid_at": "2025-12-01T19:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          },
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 20,
+            "valid_at": "2025-12-01T20:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          },
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 21,
+            "valid_at": "2025-12-01T21:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          },
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 22,
+            "valid_at": "2025-12-01T22:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          },
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 23,
+            "valid_at": "2025-12-01T23:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          },
+          {
+            "aqi": null,
+            "aqi_scale": null,
+            "temperature_c": 21.0,
+            "precipitation_mm": 30.0,
+            "humidity_pct": 70.0,
+            "uv_index": null,
+            "wind_speed_kmh": 4.0,
+            "wind_direction_deg": 222.0,
+            "horizon_hours": 24,
+            "valid_at": "2025-12-02T00:00:00Z",
+            "rain_probability_pct": 98.0,
+            "model_versions": {
+              "temperature_c": "fixture",
+              "precipitation_mm": "fixture",
+              "rain_probability_pct": "fixture",
+              "humidity_pct": "fixture",
+              "wind_speed_kmh": "fixture",
+              "wind_direction_deg": "fixture"
+            }
+          }
+        ]
+      },
+      "risks": [],
+      "missing_observation_outputs": [
+        "aqi",
+        "temperature_c",
+        "precipitation_mm",
+        "humidity_pct",
+        "uv_index",
+        "wind_speed_kmh",
+        "wind_direction_deg"
+      ],
+      "uncertainty": [
+        "Operational ML promotion is blocked.",
+        "Experimental rain evidence is sparse. The +24h test had 14 wet hours in 1,290 predictions across two wet spells. SARIMAX Brier was 0.01295 versus 0.01085 for always dry. All three fitted families had zero recall at 0.5."
+      ],
+      "issues": [],
+      "trace": [
+        {
+          "stage": "supervisor",
+          "outcome": "completed",
+          "code": "route_replay",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "forecast",
+          "outcome": "completed",
+          "code": "reference_candidate_received",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "verify",
+          "outcome": "completed",
+          "code": "reference_verified",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "drift",
+          "outcome": "skipped",
+          "code": "no_eligible_operational_pairs",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "report",
+          "outcome": "completed",
+          "code": "deterministic",
+          "at": "2026-12-22T09:00:00Z"
+        }
+      ],
+      "report": {
+        "headline": "Historical ERA5 model replay",
+        "facts": [
+          "The 24 hourly points are a historical ERA5 replay.",
+          "Experimental rain evidence is sparse. The +24h test had 14 wet hours in 1,290 predictions across two wet spells. SARIMAX Brier was 0.01295 versus 0.01085 for always dry. All three fitted families had zero recall at 0.5."
+        ],
+        "explanation": "AgentWeather information is for review. Consult your local meteorological authority.",
+        "mode": "deterministic",
+        "official_warning": false
+      }
+    },
+    "unsupported_targets_and_promotion": {
+      "schema_version": 1,
+      "request_id": "shared-request-id",
+      "execution_id": "215682031b72441e85374016bbb405a3",
+      "city": {
+        "latitude": 31.52,
+        "longitude": 74.35,
+        "city_id": "lahore",
+        "name": "Lahore",
+        "country_code": "PK",
+        "timezone": "Asia/Karachi",
+        "status": "pending"
+      },
+      "requested_at": "2026-12-22T09:00:00Z",
+      "evaluated_at": "2026-12-22T09:00:00Z",
+      "status": "unavailable",
+      "promotion": "blocked",
+      "operational_forecast": null,
+      "disabled_ml_targets": [
+        "aqi",
+        "uv_index"
+      ],
+      "observations": [],
+      "external_forecasts": [],
+      "reference_forecast": null,
+      "risks": [],
+      "missing_observation_outputs": [
+        "aqi",
+        "temperature_c",
+        "precipitation_mm",
+        "humidity_pct",
+        "uv_index",
+        "wind_speed_kmh",
+        "wind_direction_deg"
+      ],
+      "uncertainty": [
+        "Operational ML promotion is blocked."
+      ],
+      "issues": [
+        {
+          "stage": "acquire",
+          "code": "private_source_policy_disabled",
+          "source": null
+        }
+      ],
+      "trace": [
+        {
+          "stage": "supervisor",
+          "outcome": "completed",
+          "code": "route_live",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "acquire",
+          "outcome": "failed",
+          "code": "bounded_provider_operations",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "quality",
+          "outcome": "completed",
+          "code": "provenance_freshness_bounds",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "forecast",
+          "outcome": "skipped",
+          "code": "operational_promotion_blocked",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "verify",
+          "outcome": "completed",
+          "code": "no_experimental_candidate",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "alert",
+          "outcome": "completed",
+          "code": "current_evidence_only",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "drift",
+          "outcome": "skipped",
+          "code": "no_eligible_operational_pairs",
+          "at": "2026-12-22T09:00:00Z"
+        },
+        {
+          "stage": "report",
+          "outcome": "completed",
+          "code": "deterministic",
+          "at": "2026-12-22T09:00:00Z"
+        }
+      ],
+      "report": {
+        "headline": "Weather information unavailable",
+        "facts": [
+          "No eligible weather data were available for this request."
+        ],
+        "explanation": "AgentWeather information is for review. Consult your local meteorological authority.",
+        "mode": "deterministic",
+        "official_warning": false
+      }
+    }
+  }
+}

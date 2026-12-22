@@ -1,0 +1,1 @@
+-e .[dev,analysis,orchestration,dashboard]

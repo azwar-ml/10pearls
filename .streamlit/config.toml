@@ -1,0 +1,41 @@
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+# Colours mirror dashboard/theme/tokens.py. Users switch via Settings -> Theme.
+[theme]
+base = "dark"
+baseRadius = "0.6rem"
+showSidebarBorder = true
+font = "Inter, 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif"
+codeFont = "'JetBrains Mono', 'Cascadia Mono', Consolas, monospace"
+baseFontSize = 15
+
+[theme.dark]
+primaryColor = "#4CC2F1"
+backgroundColor = "#070C16"
+secondaryBackgroundColor = "#0D1524"
+textColor = "#EDF2F8"
+borderColor = "#1D2A3F"
+linkColor = "#4CC2F1"
+
+[theme.dark.sidebar]
+backgroundColor = "#0A111E"
+secondaryBackgroundColor = "#131D30"
+
+[theme.light]
+primaryColor = "#0B6BA8"
+backgroundColor = "#F3F5F9"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0B1324"
+borderColor = "#E0E6EE"
+linkColor = "#0B6BA8"
+
+[theme.light.sidebar]
+backgroundColor = "#FBFCFE"
+secondaryBackgroundColor = "#EEF2F7"

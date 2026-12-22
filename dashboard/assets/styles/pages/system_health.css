@@ -1,0 +1,18 @@
+/* System Health: operational command center. Prefix aw-sh-. */
+
+.aw-sh-status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
+  padding: 16px 20px; margin-bottom: 12px; background: var(--aw-surface); border: 1px solid var(--aw-border);
+  border-left: 4px solid var(--aw-tone); border-radius: var(--aw-radius-md); box-shadow: var(--aw-shadow); }
+.aw-sh-status-main { display: flex; gap: 14px; align-items: center; min-width: 0; }
+.aw-sh-status-main .aw-icon { color: var(--aw-tone); font-size: 28px; flex: none; }
+.aw-sh-status-label { font-size: 1.25rem; font-weight: 650; color: var(--aw-text); letter-spacing: -0.01em; }
+.aw-sh-status-why { font-size: .8rem; color: var(--aw-text-muted); margin-top: 2px; line-height: 1.5; }
+.aw-sh-rule { flex: 1 1 320px; max-width: 520px; font-size: .72rem; line-height: 1.55; color: var(--aw-text-muted);
+  border-left: 1px solid var(--aw-border); padding-left: 16px; }
+.aw-sh-rule b { color: var(--aw-text); }
+.aw-sh-wrap { min-width: 200px; white-space: normal; color: var(--aw-text-muted); }
+
+@media (max-width: 760px) {
+  .aw-sh-rule { border-left: 0; padding-left: 0; border-top: 1px solid var(--aw-border); padding-top: 10px; max-width: none; }
+  .aw-sh-status { padding: 14px 16px; }
+}

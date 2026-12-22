@@ -1,0 +1,43 @@
+/* Air Quality (prefix aw-aq-). Colours only from --aw-* variables. */
+
+.aw-aq-unit { font-size: .75rem; font-weight: 500; color: var(--aw-text-muted); }
+.aw-aq-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+
+.aw-aq-panel { border: 1px solid var(--aw-border); border-radius: var(--aw-radius-md); background: var(--aw-surface);
+  padding: 14px 16px 12px; margin-bottom: 10px; box-shadow: var(--aw-shadow); }
+.aw-aq-scale-name { font-size: .72rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--aw-text-subtle); margin-bottom: 12px; }
+
+/* Band bar (US EPA) */
+.aw-aq-track { position: relative; display: flex; gap: 2px; height: 14px; border-radius: 7px; margin: 6px 0 4px; }
+.aw-aq-seg { display: block; min-width: 4px; background: color-mix(in srgb, var(--aw-tone) 38%, var(--aw-surface));
+  border-radius: 3px; }
+.aw-aq-seg:first-child { border-radius: 7px 3px 3px 7px; }
+.aw-aq-seg:nth-last-child(2) { border-radius: 3px 7px 7px 3px; }
+.aw-aq-seg-on { background: var(--aw-tone); }
+.aw-aq-marker { position: absolute; top: -5px; width: 4px; height: 24px; margin-left: -2px; border-radius: 2px;
+  background: var(--aw-text); box-shadow: 0 0 0 2px var(--aw-surface); }
+.aw-aq-track-neutral { background: linear-gradient(90deg, var(--aw-border), var(--aw-border-strong)); }
+.aw-aq-ends { display: flex; justify-content: space-between; gap: 8px; font-size: .7rem; color: var(--aw-text-muted);
+  font-variant-numeric: tabular-nums; margin-top: 8px; }
+.aw-aq-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; padding: 0;
+  font-size: .72rem; color: var(--aw-text-muted); }
+.aw-aq-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.aw-aq-key { width: 9px; height: 9px; border-radius: 2px; background: var(--aw-tone); display: inline-block; }
+.aw-aq-range { font-variant-numeric: tabular-nums; color: var(--aw-text-subtle); }
+
+/* Category bar (OpenWeather 1-5) */
+.aw-aq-cats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.aw-aq-cell { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px 8px;
+  border: 1px solid var(--aw-border); border-radius: var(--aw-radius-sm); text-align: center; min-width: 0; }
+.aw-aq-cellbar { width: 70%; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--aw-tone) 40%, var(--aw-surface)); }
+.aw-aq-cellnum { font-size: 1.05rem; font-weight: 650; color: var(--aw-text-muted); font-variant-numeric: tabular-nums; }
+.aw-aq-celllab { font-size: .68rem; color: var(--aw-text-muted); overflow-wrap: anywhere; line-height: 1.2; }
+.aw-aq-cell-on { border: 2px solid var(--aw-tone); background: color-mix(in srgb, var(--aw-tone) 10%, var(--aw-surface)); }
+.aw-aq-cell-on .aw-aq-cellbar { background: var(--aw-tone); }
+.aw-aq-cell-on .aw-aq-cellnum, .aw-aq-cell-on .aw-aq-celllab { color: var(--aw-text); font-weight: 650; }
+
+@media (max-width: 640px) {
+  .aw-aq-panel { padding: 12px; }
+  .aw-aq-celllab { font-size: .62rem; }
+}

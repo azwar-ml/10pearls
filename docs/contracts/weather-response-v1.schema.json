@@ -1,0 +1,1031 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AqiScale": {
+      "enum": [
+        "us_epa",
+        "openweather_1_to_5",
+        "aqicn_reported"
+      ],
+      "title": "AqiScale",
+      "type": "string"
+    },
+    "City": {
+      "properties": {
+        "latitude": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Latitude",
+          "type": "number"
+        },
+        "longitude": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Longitude",
+          "type": "number"
+        },
+        "city_id": {
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+          "title": "City Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "country_code": {
+          "pattern": "^[A-Z]{2}$",
+          "title": "Country Code",
+          "type": "string"
+        },
+        "timezone": {
+          "title": "Timezone",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/CityStatus",
+          "default": "pending"
+        }
+      },
+      "required": [
+        "latitude",
+        "longitude",
+        "city_id",
+        "name",
+        "country_code",
+        "timezone"
+      ],
+      "title": "City",
+      "type": "object"
+    },
+    "CityStatus": {
+      "enum": [
+        "pending",
+        "active",
+        "insufficient_data",
+        "inactive"
+      ],
+      "title": "CityStatus",
+      "type": "string"
+    },
+    "ForecastPoint": {
+      "properties": {
+        "aqi": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Aqi"
+        },
+        "aqi_scale": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AqiScale"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "temperature_c": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature C"
+        },
+        "precipitation_mm": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Precipitation Mm"
+        },
+        "humidity_pct": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Humidity Pct"
+        },
+        "uv_index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uv Index"
+        },
+        "wind_speed_kmh": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wind Speed Kmh"
+        },
+        "wind_direction_deg": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 360,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wind Direction Deg"
+        },
+        "horizon_hours": {
+          "maximum": 24,
+          "minimum": 1,
+          "title": "Horizon Hours",
+          "type": "integer"
+        },
+        "valid_at": {
+          "format": "date-time",
+          "title": "Valid At",
+          "type": "string"
+        },
+        "rain_probability_pct": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rain Probability Pct"
+        },
+        "model_versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/Output"
+          },
+          "title": "Model Versions",
+          "type": "object"
+        }
+      },
+      "required": [
+        "horizon_hours",
+        "valid_at",
+        "model_versions"
+      ],
+      "title": "ForecastPoint",
+      "type": "object"
+    },
+    "Issue": {
+      "properties": {
+        "stage": {
+          "enum": [
+            "supervisor",
+            "acquire",
+            "quality",
+            "forecast",
+            "verify",
+            "alert",
+            "drift",
+            "report"
+          ],
+          "title": "Stage",
+          "type": "string"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "openweather",
+                "aqicn"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "stage",
+        "code"
+      ],
+      "title": "Issue",
+      "type": "object"
+    },
+    "Output": {
+      "enum": [
+        "aqi",
+        "temperature_c",
+        "precipitation_mm",
+        "rain_probability_pct",
+        "humidity_pct",
+        "uv_index",
+        "wind_speed_kmh",
+        "wind_direction_deg"
+      ],
+      "title": "Output",
+      "type": "string"
+    },
+    "ReferenceForecast": {
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "domain": {
+          "const": "retrospective_era5_reference",
+          "default": "retrospective_era5_reference",
+          "title": "Domain",
+          "type": "string"
+        },
+        "promotion": {
+          "const": "blocked",
+          "default": "blocked",
+          "title": "Promotion",
+          "type": "string"
+        },
+        "city_id": {
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+          "title": "City Id",
+          "type": "string"
+        },
+        "timezone": {
+          "title": "Timezone",
+          "type": "string"
+        },
+        "dataset_version": {
+          "title": "Dataset Version",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "family": {
+          "enum": [
+            "sarimax",
+            "random_forest",
+            "lstm"
+          ],
+          "title": "Family",
+          "type": "string"
+        },
+        "origin": {
+          "format": "date-time",
+          "title": "Origin",
+          "type": "string"
+        },
+        "fit_cutoff": {
+          "format": "date-time",
+          "title": "Fit Cutoff",
+          "type": "string"
+        },
+        "generated_at": {
+          "format": "date-time",
+          "title": "Generated At",
+          "type": "string"
+        },
+        "unavailable_outputs": {
+          "default": [
+            "aqi",
+            "uv_index"
+          ],
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "const": "aqi",
+              "type": "string"
+            },
+            {
+              "const": "uv_index",
+              "type": "string"
+            }
+          ],
+          "title": "Unavailable Outputs",
+          "type": "array"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/$defs/ForecastPoint"
+          },
+          "title": "Points",
+          "type": "array"
+        }
+      },
+      "required": [
+        "city_id",
+        "timezone",
+        "dataset_version",
+        "run_id",
+        "family",
+        "origin",
+        "fit_cutoff",
+        "generated_at",
+        "points"
+      ],
+      "title": "ReferenceForecast",
+      "type": "object"
+    },
+    "Report": {
+      "properties": {
+        "headline": {
+          "title": "Headline",
+          "type": "string"
+        },
+        "facts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Facts",
+          "type": "array"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "deterministic",
+            "groq_template"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "official_warning": {
+          "const": false,
+          "default": false,
+          "title": "Official Warning",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "headline",
+        "facts",
+        "explanation",
+        "mode"
+      ],
+      "title": "Report",
+      "type": "object"
+    },
+    "Risk": {
+      "properties": {
+        "risk_id": {
+          "title": "Risk Id",
+          "type": "string"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "observed",
+            "provider_estimate",
+            "external_forecast"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "output": {
+          "$ref": "#/$defs/Output"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceTerms"
+        },
+        "product": {
+          "enum": [
+            "weather",
+            "air_pollution",
+            "forecast",
+            "station_feed"
+          ],
+          "title": "Product",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "threshold": {
+          "title": "Threshold",
+          "type": "number"
+        },
+        "severity": {
+          "enum": [
+            "advisory",
+            "high",
+            "severe"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "audiences": {
+          "items": {
+            "enum": [
+              "general_public",
+              "sensitive_groups",
+              "outdoor_workers"
+            ],
+            "type": "string"
+          },
+          "title": "Audiences",
+          "type": "array"
+        },
+        "valid_at": {
+          "format": "date-time",
+          "title": "Valid At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "precipitation_interval_hours": {
+          "anyOf": [
+            {
+              "enum": [
+                1,
+                3
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Precipitation Interval Hours"
+        },
+        "aqi_scale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Aqi Scale"
+        },
+        "limitation": {
+          "title": "Limitation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "risk_id",
+        "rule_id",
+        "basis",
+        "output",
+        "source",
+        "product",
+        "value",
+        "threshold",
+        "severity",
+        "audiences",
+        "valid_at",
+        "expires_at",
+        "limitation"
+      ],
+      "title": "Risk",
+      "type": "object"
+    },
+    "Sample": {
+      "additionalProperties": false,
+      "properties": {
+        "aqi": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Aqi"
+        },
+        "aqi_scale": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AqiScale"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "temperature_c": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature C"
+        },
+        "precipitation_mm": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Precipitation Mm"
+        },
+        "humidity_pct": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Humidity Pct"
+        },
+        "uv_index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uv Index"
+        },
+        "wind_speed_kmh": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wind Speed Kmh"
+        },
+        "wind_direction_deg": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 360,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wind Direction Deg"
+        },
+        "city_id": {
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+          "title": "City Id",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceTerms"
+        },
+        "product": {
+          "enum": [
+            "weather",
+            "air_pollution",
+            "forecast",
+            "station_feed"
+          ],
+          "title": "Product",
+          "type": "string"
+        },
+        "source_kind": {
+          "$ref": "#/$defs/SourceKind"
+        },
+        "valid_at": {
+          "format": "date-time",
+          "title": "Valid At",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "format": "date-time",
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "issued_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issued At"
+        },
+        "usable_until": {
+          "format": "date-time",
+          "title": "Usable Until",
+          "type": "string"
+        },
+        "rain_probability_pct": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rain Probability Pct"
+        },
+        "feels_like_c": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": -100,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Feels Like C"
+        },
+        "precipitation_interval_hours": {
+          "anyOf": [
+            {
+              "enum": [
+                1,
+                3
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Precipitation Interval Hours"
+        },
+        "station_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9]{1,16}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Station Id"
+        }
+      },
+      "required": [
+        "city_id",
+        "source",
+        "product",
+        "source_kind",
+        "valid_at",
+        "retrieved_at",
+        "usable_until"
+      ],
+      "title": "Sample",
+      "type": "object"
+    },
+    "SourceKind": {
+      "enum": [
+        "station_measurement",
+        "model_estimate",
+        "historical_observation",
+        "reanalysis",
+        "external_forecast"
+      ],
+      "title": "SourceKind",
+      "type": "string"
+    },
+    "SourceTerms": {
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "enum": [
+            "openweather",
+            "aqicn"
+          ],
+          "title": "Provider",
+          "type": "string"
+        },
+        "license_url": {
+          "format": "uri",
+          "minLength": 1,
+          "title": "License Url",
+          "type": "string"
+        },
+        "attribution": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[^<>\\x00-\\x1f\\x7f]+$",
+          "title": "Attribution",
+          "type": "string"
+        },
+        "scope": {
+          "const": "private_session_only",
+          "default": "private_session_only",
+          "title": "Scope",
+          "type": "string"
+        },
+        "retention": {
+          "const": "disabled",
+          "default": "disabled",
+          "title": "Retention",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "license_url",
+        "attribution"
+      ],
+      "title": "SourceTerms",
+      "type": "object"
+    },
+    "Trace": {
+      "properties": {
+        "stage": {
+          "enum": [
+            "supervisor",
+            "acquire",
+            "quality",
+            "forecast",
+            "verify",
+            "alert",
+            "drift",
+            "report"
+          ],
+          "title": "Stage",
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "completed",
+            "skipped",
+            "partial",
+            "failed"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "at": {
+          "format": "date-time",
+          "title": "At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage",
+        "outcome",
+        "code",
+        "at"
+      ],
+      "title": "Trace",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "request_id": {
+      "title": "Request Id",
+      "type": "string"
+    },
+    "execution_id": {
+      "title": "Execution Id",
+      "type": "string"
+    },
+    "city": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/City"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "requested_at": {
+      "format": "date-time",
+      "title": "Requested At",
+      "type": "string"
+    },
+    "evaluated_at": {
+      "format": "date-time",
+      "title": "Evaluated At",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "available",
+        "partial",
+        "unavailable",
+        "experimental"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "promotion": {
+      "const": "blocked",
+      "default": "blocked",
+      "title": "Promotion",
+      "type": "string"
+    },
+    "operational_forecast": {
+      "const": null,
+      "default": null,
+      "title": "Operational Forecast",
+      "type": "null"
+    },
+    "disabled_ml_targets": {
+      "default": [
+        "aqi",
+        "uv_index"
+      ],
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "const": "aqi",
+          "type": "string"
+        },
+        {
+          "const": "uv_index",
+          "type": "string"
+        }
+      ],
+      "title": "Disabled Ml Targets",
+      "type": "array"
+    },
+    "observations": {
+      "items": {
+        "$ref": "#/$defs/Sample"
+      },
+      "title": "Observations",
+      "type": "array"
+    },
+    "external_forecasts": {
+      "items": {
+        "$ref": "#/$defs/Sample"
+      },
+      "title": "External Forecasts",
+      "type": "array"
+    },
+    "reference_forecast": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReferenceForecast"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "risks": {
+      "items": {
+        "$ref": "#/$defs/Risk"
+      },
+      "title": "Risks",
+      "type": "array"
+    },
+    "missing_observation_outputs": {
+      "items": {
+        "$ref": "#/$defs/Output"
+      },
+      "title": "Missing Observation Outputs",
+      "type": "array"
+    },
+    "uncertainty": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Uncertainty",
+      "type": "array"
+    },
+    "issues": {
+      "items": {
+        "$ref": "#/$defs/Issue"
+      },
+      "title": "Issues",
+      "type": "array"
+    },
+    "trace": {
+      "items": {
+        "$ref": "#/$defs/Trace"
+      },
+      "title": "Trace",
+      "type": "array"
+    },
+    "report": {
+      "$ref": "#/$defs/Report"
+    }
+  },
+  "required": [
+    "request_id",
+    "execution_id",
+    "city",
+    "requested_at",
+    "evaluated_at",
+    "status",
+    "missing_observation_outputs",
+    "uncertainty",
+    "trace",
+    "report"
+  ],
+  "title": "Response",
+  "type": "object"
+}
