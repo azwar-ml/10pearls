@@ -205,14 +205,17 @@ def _meaning(ctx: ViewContext, aq: AirQualityReport) -> None:
         return
     gauge = aqi_gauge_html(aq.aqi, aq.aqi_scale)
     label, tone, _ = aqi_category(aq)
+    has_range = False
     if aq.aqi_scale == AqiScale.AQICN_REPORTED:
         hist = [pt.value for pt in _valid(aq.history)]
-        if len(hist) >= 2:
+        has_range = len(hist) >= 2
+        if has_range:
             gauge = range_bar_html(
                 min(hist), max(hist), aq.aqi, label="Observed range, last 48 h", unit=""
             )
-    head = f'<div class="aw-aq-scale-name">{esc(_scale_text(aq.aqi_scale))}</div>'
-    html(f'<div class="aw-aq-panel" role="group" aria-label="AQI scale">{head}{gauge}</div>')
+    if gauge:  # A single AQICN reading has no range to draw.
+        head = f'<div class="aw-aq-scale-name">{esc(_scale_text(aq.aqi_scale))}</div>'
+        html(f'<div class="aw-aq-panel" role="group" aria-label="AQI scale">{head}{gauge}</div>')
     if aq.aqi_scale == AqiScale.US_EPA:
         detail = epa_category_detail(aq.aqi)
         if detail:
@@ -238,8 +241,12 @@ def _meaning(ctx: ViewContext, aq: AirQualityReport) -> None:
             p,
             "This is the index as reported by AQICN. AgentWeather has not validated its "
             "categories against the US EPA bands, so no health category or sensitive-group "
-            "guidance is derived. The bar shows only where the reading sits in the recently "
-            "observed range.",
+            "guidance is derived."
+            + (
+                " The bar shows only where the reading sits in the recently observed range."
+                if has_range
+                else ""
+            ),
             tone="info",
             title="What this means",
         )

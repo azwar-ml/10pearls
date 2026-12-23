@@ -1,5 +1,15 @@
 # AgentWeather
 
+[![Launch AgentWeather](https://img.shields.io/badge/Launch-AgentWeather-FF4B4B?logo=streamlit)](https://agent-weather-by-azwar.streamlit.app/)
+
+[Open the hosted AgentWeather dashboard](https://agent-weather-by-azwar.streamlit.app/)
+
+| Capability | Availability |
+|---|---|
+| Hosted dashboard | Public demonstration profile. Weather readings, forecasts and operational metrics are explicitly labeled examples. |
+| Live provider data | Permissioned private review only. Hosted provider display requires account and product approval. |
+| AgentWeather ML | Frozen experimental Lahore replay and explainability for private review. Operational forecasts, numerical ML AQI and UV remain unavailable. |
+
 AgentWeather is a multi-city weather and air-quality intelligence project for the 10Pearls submission. It combines a Streamlit dashboard with city-scoped ingestion, retrospective model evaluation and an auditable LangGraph workflow. The public profile uses explicit demonstration fixtures. Current provider weather and operational forecasts require separate permissions and validation.
 
 ## Architecture
@@ -55,7 +65,7 @@ $env:AGENTWEATHER_DASHBOARD_MODE = "demo"
 .venv\Scripts\python.exe scripts/run_dashboard.py --server.port=8501
 ```
 
-Use `.venv/bin/python` on Linux. Set `AGENTWEATHER_DASHBOARD_MODE=live` for private local review. Keep configuration overrides in an ignored local `.env` based on `.env.example`. The demo requires no credentials. Legitimate private acquisition, historical replay and optional model packages have separate permissions and configuration.
+Use `.venv/bin/python` on Linux. Set `AGENTWEATHER_DASHBOARD_MODE=live` for private local review. Live mode on this computer reads current OpenWeather and AQICN data when their keys are set, at most once per city every 30 minutes. Keep configuration overrides in an ignored local `.env` based on `.env.example`. The demo requires no credentials. Legitimate private acquisition, historical replay and optional model packages have separate permissions and configuration.
 
 ## Verification and deployment
 
@@ -71,4 +81,4 @@ See the [Community Cloud setup](docs/CLOUD_DEPLOYMENT.md) for the free, demo-onl
 
 ## Author
 
-© 2026 AgentWeather for 10Pearls by [Azwar waqar](https://azwarwaqar.me/)
+© 2026 · Developed by [Azwar Waqar](https://azwarwaqar.me/)

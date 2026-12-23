@@ -12,8 +12,8 @@ from conftest import goto, raw_markup
 from dashboard.components.attribution import ABOUT_MARKDOWN, ATTRIBUTION_TEXT, PORTFOLIO_URL
 
 ROOT = Path(__file__).resolve().parents[2]
-EXPECTED = "© 2026 AgentWeather for 10Pearls by Azwar waqar"
-LINK = re.compile(r'<a [^>]*href="https://azwarwaqar\.me/"[^>]*>Azwar waqar<')
+EXPECTED = "© 2026 · Developed by Azwar Waqar"
+LINK = re.compile(r'<a [^>]*href="https://azwarwaqar\.me/"[^>]*>Azwar Waqar<')
 
 
 def _visible(markup: str) -> str:
@@ -44,6 +44,6 @@ def test_links_open_safely_and_say_so(make_app):
 
 
 def test_about_menu_and_readme_carry_the_same_credit():
-    link = "© 2026 AgentWeather for 10Pearls by [Azwar waqar](https://azwarwaqar.me/)"
+    link = "© 2026 · Developed by [Azwar Waqar](https://azwarwaqar.me/)"
     assert link in ABOUT_MARKDOWN
     assert link in (ROOT / "README.md").read_text(encoding="utf-8")

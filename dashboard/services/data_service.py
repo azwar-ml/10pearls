@@ -5,16 +5,18 @@ process with ``AGENTWEATHER_DASHBOARD_MODE``:
 
 * ``demo``: deterministic demonstration fixtures, labelled globally.
 * ``live`` (default): the AgentWeather adapter with local reference evidence and telemetry.
-  Provider access requires explicit operator bindings.
+  When the server listens on localhost only, it also reads current OpenWeather and AQICN
+  data through the backend's private in-memory snapshot.
 
-The services are read-only. They never call providers, Hopsworks or Groq from a page
-render; a live adapter must read the backend's persistent cache and records.
+The services are read-only and never call Hopsworks or Groq. Pages do not call providers;
+the backend snapshot fetches a city on first use and at most once every 30 minutes.
 """
 
 from __future__ import annotations
 
 import os
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Protocol, runtime_checkable
 
 from dashboard.services.contracts import (
@@ -193,6 +195,16 @@ def resolve_mode(raw: str | None = None) -> DataMode:
     return "unavailable"
 
 
+def _local_only() -> bool:
+    """True when the running server accepts connections from this computer only.
+
+    Provider display rights cover private review, so any other address gets no provider data.
+    """
+    from streamlit import config
+
+    return config.get_option("server.address") in ("127.0.0.1", "localhost", "::1")
+
+
 def create_service(mode: DataMode | None = None) -> DashboardDataService:
     """Build the configured service. Live never silently falls back to demo data."""
     selected = mode or resolve_mode()
@@ -213,7 +225,25 @@ def create_service(mode: DataMode | None = None) -> DashboardDataService:
             from agentweather.core.settings import Settings
             from agentweather.dashboard_adapter import LiveDashboardDataService
 
-            return LiveDashboardDataService.from_settings(Settings())
+            settings = Settings()
+            ports = {}
+            if (
+                settings.app_env != "production"
+                and settings.private_openweather_snapshot_approved
+                and settings.openweather_api_key.get_secret_value().strip()
+                and _local_only()
+            ):
+                from agentweather.dashboard_sources import private_snapshots
+                from agentweather.data.backfill import read_historical_policy
+                from agentweather.monitoring.ledger import LocalLedger
+
+                locations = read_historical_policy(Path("configs")).cities.values()
+                ports["snapshot"] = private_snapshots(
+                    settings,
+                    {item.city_id: item.as_city() for item in locations},
+                    ledger=LocalLedger(settings.dashboard_ledger_path),
+                )
+            return LiveDashboardDataService.from_settings(settings, **ports)
         except (ImportError, OSError, SettingsError, ValidationError):
             return UnavailableDashboardDataService()
     return UnavailableDashboardDataService()

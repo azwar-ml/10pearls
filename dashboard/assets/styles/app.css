@@ -32,8 +32,14 @@ div[data-testid="stPopover"] button { white-space: nowrap; }
 
 /* ---------- Sidebar ---------- */
 [data-testid="stSidebar"] { border-right: 1px solid var(--aw-border); }
+[data-testid="stSidebarContent"],
+[data-testid="stSidebarNav"],
+[data-testid="stSidebarNavItems"] { scrollbar-width: none; }
+[data-testid="stSidebarContent"]::-webkit-scrollbar,
+[data-testid="stSidebarNav"]::-webkit-scrollbar,
+[data-testid="stSidebarNavItems"]::-webkit-scrollbar { display: none; }
 [data-testid="stSidebarHeader"] { padding-bottom: .25rem; }
-[data-testid="stSidebarNav"] [data-testid="stNavSectionHeader"] { margin-top: .9rem; padding-left: .5rem; }
+[data-testid="stSidebarNav"] [data-testid="stNavSectionHeader"] { margin-top: .55rem; padding-left: .5rem; }
 [data-testid="stSidebarNav"] [data-testid="stNavSectionHeader"] p {
   font-size: .65rem !important; letter-spacing: .1em; text-transform: uppercase;
   color: var(--aw-text-subtle) !important; font-weight: 650; }
@@ -329,19 +335,12 @@ div[data-testid="stPopover"] button { white-space: nowrap; }
 .aw-side-foot .aw-chip { margin-bottom: 4px; }
 
 /* ====================================================================== Author signature */
-/* Engraved plate: hairline frame, inner shade above and light below, matching text relief. */
-.aw-sign { margin-top: 14px; padding: 9px 12px; text-align: center;
-  border: 1px solid var(--aw-border); border-radius: var(--aw-radius-md);
-  background: color-mix(in srgb, var(--aw-surface) 80%, var(--aw-background));
-  box-shadow: inset 0 1px 2px var(--aw-engrave-cut), 0 1px 0 var(--aw-engrave-lip); }
-.aw-sign-text { display: block; font-size: .6875rem; line-height: 1.65; letter-spacing: .02em; color: var(--aw-text-muted);
-  text-shadow: 0 1px 0 var(--aw-engrave-lip); text-wrap: balance; }
-.aw-sign a.aw-sign-name { display: inline-block; padding: 2px 0; white-space: nowrap; font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif; font-style: italic;
-  font-size: 1.14em; font-weight: 600; letter-spacing: .01em; color: var(--aw-text); text-decoration: underline;
-  text-decoration-color: var(--aw-accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.aw-sign { margin: .25rem 0 0; font-family: inherit; font-style: normal;
+  font-size: .75rem; line-height: 1.55; color: var(--aw-text-muted); }
+.aw-sign strong { font-weight: 600; color: var(--aw-text); }
+.aw-sign a.aw-sign-name { font: inherit; color: var(--aw-text); text-decoration: underline;
+  text-underline-offset: 2px; }
 .aw-sign a.aw-sign-name:hover { color: var(--aw-accent); }
-.aw-sign-lg { margin: 12px 0; padding: 14px 18px; }
-.aw-sign-lg .aw-sign-text { font-size: .9rem; }
 .aw-about { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--aw-border); }
 [data-testid="stMarkdownContainer"] .aw-about h2 { font-size: .95rem; margin: 0 0 4px; padding: 0; }
 [data-testid="stMarkdownContainer"] .aw-about p { font-size: .8rem; color: var(--aw-text-muted); margin: 0; }

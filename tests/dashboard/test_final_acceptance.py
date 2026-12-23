@@ -271,3 +271,30 @@ def test_live_locations_make_no_worldwide_or_untrained_claim(make_app):
     assert "orldwide" not in text
     assert "model has been trained" not in text  # archived Lahore models exist
     assert "Trained models" not in text and "Operational models" in text
+
+
+@pytest.mark.parametrize("points", [0, 3])
+def test_aqicn_scale_box_needs_a_range(monkeypatch, points):
+    from types import SimpleNamespace
+
+    from dashboard.services.contracts import AirQualityReport, SeriesPoint
+    from dashboard.views import air_quality
+
+    shown: list[str] = []
+    monkeypatch.setattr(air_quality, "html", shown.append)
+    monkeypatch.setattr(air_quality, "section", lambda *a, **k: None)
+    monkeypatch.setattr(air_quality, "callout", lambda p, text, **k: shown.append(text))
+    report = AirQualityReport(
+        city_id="london",
+        availability=Availability(state="partial"),
+        origin="observation",
+        provider="AQICN",
+        observed_at=NOW,
+        aqi=21,
+        aqi_scale="aqicn_reported",
+        history=[SeriesPoint(at=NOW - timedelta(hours=i), value=20 + i) for i in range(points)],
+    )
+    air_quality._meaning(SimpleNamespace(palette=palette("dark")), report)
+    text = " ".join(shown)
+    assert ("aw-aq-panel" in text) is bool(points)
+    assert ("The bar shows" in text) is bool(points)

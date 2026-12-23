@@ -1,5 +1,7 @@
 # AgentWeather on Streamlit Community Cloud
 
+[Current hosted dashboard](https://agent-weather-by-azwar.streamlit.app/)
+
 The public release profile uses labeled demonstration data. Its dashboard has no provider credentials, live weather binding, private historical archive, model files, execution ledger or operational logs. It does not perform production inference, alert dispatch, scheduled ingestion or retraining.
 
 ## Free hosting setup
@@ -19,6 +21,12 @@ LOG_TO_FILE = "false"
 4. Deploy only the demonstration profile. Check that every page shows demo provenance, that the private historical replay is absent, and that the author link goes to `https://azwarwaqar.me/`. Record the actual URL, commit and hosted checks. The preferred URL is not a deployment claim.
 
 The app starts from the repository root and loads its first-party package from `src/`. Community Cloud finds `dashboard/requirements.txt` alongside the entry point. It references the hash-locked Linux x86-64 runtime in `requirements-cloud.lock`. The host does not install PyTorch, SHAP, a Hopsworks SDK or a scientific model inventory for the demo. A source-only starter may also be run on local Windows using the development dependencies. [App dependencies](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies) · [File layout](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/file-organization) · [Hosted settings](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management)
+
+## Provider approval
+
+Keep the current Streamlit Secrets in demo mode. The production adapter denies private provider, archive, registry and telemetry access. For a loopback-only OpenWeather session, an operator can set `PRIVATE_OPENWEATHER_SNAPSHOT_APPROVED=true` in the ignored local environment after confirming the exact products, display rights and ephemeral cache rights. The switch defaults to false. The private review pathway limits configured cities and caches only OpenWeather snapshots for at most 30 minutes. Each value is still checked against its source expiry. Failed or empty results wait five minutes before retry. AQICN is excluded from the dashboard snapshot cache. [OpenWeather product guidance](https://openweathermap.org/guide) · [AQICN terms](https://aqicn.org/api/tos/)
+
+A future hosted provider release requires documented rights for the exact account and products, an approved binding that preserves per-product source metadata and expiry, and hosted verification of isolation, rate limits and spending caps. API credentials would belong in Streamlit Secrets for that approved release. Public operational models, numerical ML-based AQI/UV, automatic retraining, schedules and alert dispatch remain gated.
 
 ## Hosted acceptance and rollback
 

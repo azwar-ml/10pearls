@@ -1,7 +1,10 @@
 """Permissioned composition for one supervised, ephemeral live weather review."""
 
+from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from threading import Lock
+from time import monotonic
 from uuid import uuid4
 
 import httpx
@@ -20,6 +23,19 @@ from agentweather.monitoring.ledger import LocalLedger
 from agentweather.schemas.cities import City, RegisteredCity, is_synthetic_city
 from agentweather.storage.feature_store import Store
 from agentweather.storage.phase02_schema import CITIES_V2
+
+SNAPSHOT_TTL_SECONDS = 1800
+SNAPSHOT_RETRY_SECONDS = 300
+OPENWEATHER_TERMS = SourceTerms(
+    provider="openweather",
+    license_url="https://openweathermap.org/faq",
+    attribution="OpenWeather",
+)
+AQICN_TERMS = SourceTerms(
+    provider="aqicn",
+    license_url="https://aqicn.org/api/tos/",
+    attribution="World Air Quality Index Project",
+)
 
 
 def read_registered_cities(store: Store) -> list[RegisteredCity]:
@@ -120,3 +136,46 @@ def private_weather_review(
                 requested_at=datetime.now(UTC),
             )
         )
+
+
+def private_snapshots(
+    settings: Settings,
+    cities: dict[str, City],
+    *,
+    ledger: LocalLedger | None = None,
+    review: Callable[..., Response] = private_weather_review,
+    clock: Callable[[], float] = monotonic,
+) -> Callable[[str], Response | None]:
+    """In-memory OpenWeather snapshot port for one approved local reviewer.
+
+    Each known city is fetched on first use and then at most once per ``SNAPSHOT_TTL_SECONDS``.
+    A failed or empty result is retried after ``SNAPSHOT_RETRY_SECONDS``. AQICN
+    responses aren't eligible for this cache. Only execution metadata can reach disk.
+    """
+    if not settings.private_openweather_snapshot_approved or settings.app_env == "production":
+        return lambda _city_id: None
+    cities = dict(list(cities.items())[: settings.max_active_cities])
+    locks = {city_id: Lock() for city_id in cities}
+    held: dict[str, tuple[float, Response | None]] = {}
+
+    def read(city_id: str) -> Response | None:
+        if city_id not in locks:
+            return None
+        with locks[city_id]:
+            if city_id in held and clock() < held[city_id][0]:
+                return held[city_id][1]
+            try:
+                response = review(
+                    settings,
+                    cities[city_id],
+                    openweather_grant=OPENWEATHER_TERMS,
+                    ledger=ledger,
+                )
+            except (OSError, ValueError, RuntimeError, httpx.HTTPError):
+                response = None
+            usable = response is not None and bool(response.observations)
+            wait = SNAPSHOT_TTL_SECONDS if usable else SNAPSHOT_RETRY_SECONDS
+            held[city_id] = (clock() + wait, response)
+            return response
+
+    return read

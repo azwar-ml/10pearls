@@ -8,9 +8,10 @@ from __future__ import annotations
 
 from dashboard.components.layout import html
 
-AUTHOR = "Azwar waqar"
+AUTHOR = "Azwar Waqar"
 PORTFOLIO_URL = "https://azwarwaqar.me/"
-CREDIT = "© 2026 AgentWeather for 10Pearls by "
+CREDIT = "© 2026 · Developed by "
+PRODUCT = "AgentWeather · 10Pearls"
 ATTRIBUTION_TEXT = CREDIT + AUTHOR
 DISCLAIMER = "This credit does not imply endorsement or ownership by 10Pearls."
 
@@ -20,15 +21,15 @@ ABOUT_MARKDOWN = (
 )
 
 _SIGNATURE = (
-    f'<span class="aw-sign-text">{CREDIT}'
+    f"<strong>{PRODUCT}</strong><br>{CREDIT}"
     f'<a class="aw-sign-name" href="{PORTFOLIO_URL}" target="_blank" rel="noopener noreferrer">'
     f'{AUTHOR}<span class="aw-sr"> (portfolio, opens in a new tab)</span></a></span>'
 )
 
 
 def sidebar_signature() -> None:
-    """Small engraved plate at the end of the sidebar."""
-    html(f'<div class="aw-sign" role="note" aria-label="Author attribution">{_SIGNATURE}</div>')
+    """Render the sidebar footer."""
+    html(f'<footer class="aw-sign" aria-label="Author attribution">{_SIGNATURE}</footer>')
 
 
 def about_panel() -> None:
@@ -37,6 +38,6 @@ def about_panel() -> None:
         '<section class="aw-about" aria-label="About this application">'
         "<h2>About AgentWeather</h2>"
         "<p>City-specific weather and air-quality intelligence.</p>"
-        f'<div class="aw-sign aw-sign-lg">{_SIGNATURE}</div>'
+        f'<footer class="aw-sign">{_SIGNATURE}</footer>'
         f'<p class="aw-about-note">{DISCLAIMER}</p></section>'
     )

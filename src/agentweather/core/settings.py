@@ -36,6 +36,7 @@ class Settings(BaseSettings):
     provider_timeout_seconds: float = Field(default=10, gt=0, le=30)
     aqicn_max_distance_km: float = Field(default=50, gt=0, le=250)
     aqicn_max_age_hours: float = Field(default=6, gt=0, le=48)
+    private_openweather_snapshot_approved: bool = False
 
     openweather_api_key: SecretStr = SecretStr("")
     aqicn_api_token: SecretStr = SecretStr("")
