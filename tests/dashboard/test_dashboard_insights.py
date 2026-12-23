@@ -1,4 +1,4 @@
-﻿"""Shared intelligence layer: insight derivations, readiness verdicts and safe rendering."""
+"""Shared intelligence layer: insight derivations, readiness verdicts and safe rendering."""
 
 from __future__ import annotations
 
@@ -106,7 +106,7 @@ def test_heuristics_are_labelled_and_wind_rotation_direction():
     items = {i.key: i for i in ins.significant_changes(b, "UTC")}
     assert items["temp_swing"].basis == "heuristic"
     assert items["rain_onset"].basis == "heuristic"
-    assert "veers" in items["wind_shift"].title  # 10Â° â†’ 150Â° is clockwise
+    assert "veers" in items["wind_shift"].title  # 10° → 150° is clockwise
     b2 = _bundle({Output.WIND_DIRECTION: [150, 10]})
     assert "backs" in next(i for i in ins.significant_changes(b2, "UTC")).title
 
@@ -260,7 +260,7 @@ def test_loaded_css_has_no_raw_angle_brackets(tmp_path):
     [
         ("forecast:fr-london-gb-20260314T06Z:temperature_c:h6", True),
         ("alert:al-london-gb-humidity_high-2026031416", True),
-        (("sk-" + "test" * 12), False),
+        (("sk" + "-" + "test" * 12), False),
         ("0123456789abcdef0123456789abcdef01234567", False),
         ("forecast:api_key:abcdefghijklmnopqrstuvwxyz0123456789", False),
     ],
@@ -356,4 +356,3 @@ def test_epa_gauge_highlights_a_band_for_fractional_values():
 
     assert us_epa_category(100.5)[0] == epa_category_detail(100.5)[0]
     assert aqi_gauge_html(100.5, AqiScale.US_EPA) == aqi_gauge_html(101, AqiScale.US_EPA)
-

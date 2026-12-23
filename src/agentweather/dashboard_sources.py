@@ -145,12 +145,13 @@ def private_snapshots(
     ledger: LocalLedger | None = None,
     review: Callable[..., Response] = private_weather_review,
     clock: Callable[[], float] = monotonic,
+    utc_now: Callable[[], datetime] = lambda: datetime.now(UTC),
 ) -> Callable[[str], Response | None]:
     """In-memory OpenWeather snapshot port for one approved local reviewer.
 
-    Each known city is fetched on first use and then at most once per ``SNAPSHOT_TTL_SECONDS``.
-    A failed or empty result is retried after ``SNAPSHOT_RETRY_SECONDS``. AQICN
-    responses aren't eligible for this cache. Only execution metadata can reach disk.
+    Refresh on demand after the TTL or an earlier observation expiry, with a
+    retry floor. The adapter still filters individual expired values. AQICN
+    responses are excluded. Only execution metadata can reach disk.
     """
     if not settings.private_openweather_snapshot_approved or settings.app_env == "production":
         return lambda _city_id: None
@@ -173,8 +174,16 @@ def private_snapshots(
                 )
             except (OSError, ValueError, RuntimeError, httpx.HTTPError):
                 response = None
-            usable = response is not None and bool(response.observations)
-            wait = SNAPSHOT_TTL_SECONDS if usable else SNAPSHOT_RETRY_SECONDS
+            received_at = utc_now()
+            remaining = [
+                (item.usable_until - received_at).total_seconds()
+                for item in (response.observations if response is not None else ())
+                if item.usable_until > received_at
+            ]
+            wait = max(
+                SNAPSHOT_RETRY_SECONDS,
+                min(SNAPSHOT_TTL_SECONDS, min(remaining, default=0)),
+            )
             held[city_id] = (clock() + wait, response)
             return response
 

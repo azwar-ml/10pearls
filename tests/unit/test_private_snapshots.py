@@ -1,5 +1,6 @@
 """Private snapshot cache and its localhost-only binding. No network is used."""
 
+from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 
 import pytest
@@ -10,6 +11,14 @@ from agentweather.dashboard_sources import (
     SNAPSHOT_TTL_SECONDS,
     private_snapshots,
 )
+
+NOW = datetime(2026, 12, 22, tzinfo=UTC)
+
+
+def _response(valid_for=3600):
+    return SimpleNamespace(
+        observations=[SimpleNamespace(usable_until=NOW + timedelta(seconds=valid_for))]
+    )
 
 
 def _port(result):
@@ -24,13 +33,17 @@ def _port(result):
 
     settings = Settings(_env_file=None, private_openweather_snapshot_approved=True)
     read = private_snapshots(
-        settings, {"a": "city-a", "b": "city-b"}, review=review, clock=lambda: clock[0]
+        settings,
+        {"a": "city-a", "b": "city-b"},
+        review=review,
+        clock=lambda: clock[0],
+        utc_now=lambda: NOW + timedelta(seconds=clock[0]),
     )
     return read, calls, clock
 
 
 def test_each_city_is_fetched_once_per_period():
-    response = SimpleNamespace(observations=[1])
+    response = _response()
     read, calls, clock = _port(response)
     assert read("a") is read("a") is response
     assert calls == [("city-a", "openweather")]
@@ -42,9 +55,21 @@ def test_each_city_is_fetched_once_per_period():
 
 
 def test_unknown_city_never_reaches_a_provider():
-    read, calls, _ = _port(SimpleNamespace(observations=[1]))
+    read, calls, _ = _port(_response())
     assert read("unknown") is None
     assert not calls
+
+
+@pytest.mark.parametrize(("valid_for", "refresh_after"), [(600, 600), (60, 300)])
+def test_expiring_observations_refresh_with_a_retry_floor(valid_for, refresh_after):
+    read, calls, clock = _port(_response(valid_for))
+    read("a")
+    clock[0] = refresh_after - 1
+    read("a")
+    assert len(calls) == 1
+    clock[0] = refresh_after
+    read("a")
+    assert len(calls) == 2
 
 
 @pytest.mark.parametrize("result", [RuntimeError("down"), SimpleNamespace(observations=[])])
